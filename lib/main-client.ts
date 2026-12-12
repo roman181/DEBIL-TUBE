@@ -23,6 +23,15 @@ export type MainClient = Asyncify<MainInterface>
 
 export const mainClient = new Proxy({} as MainClient, {
   get(_target, name) {
-    return async (...args: any[]) => window.electron.ipcRenderer.invoke(MAIN_CHANNEL, name, ...args)
+    return async (...args: any[]) => {
+      if (typeof window === 'undefined') {
+        throw new Error(`Main process API unavailable outside Electron: ${String(name)}`)
+      }
+      const ipcRenderer = (window as any).electron?.ipcRenderer
+      if (!ipcRenderer?.invoke) {
+        throw new Error(`Main process API unavailable outside Electron: ${String(name)}`)
+      }
+      return ipcRenderer.invoke(MAIN_CHANNEL, name, ...args)
+    }
   },
 })

@@ -15,6 +15,8 @@ import { applyPalette, getDynamicPalette } from '@/lib/dynamic-palette'
 import { dynamicPalette$ } from '@/lib/theme'
 import { syncFeedNotificationTask } from '@/lib/feed-notifications'
 import { useWindowControlsInsets } from '@/lib/hooks/useWindowControlsInsets'
+import { Theme } from '@radix-ui/themes'
+import '@radix-ui/themes/styles.css'
 
 function RootLayoutContent() {
   const feedsEnabled = useValue(settings$.feedsEnabled)
@@ -91,9 +93,17 @@ function RootLayoutContent() {
 }
 
 export default function RootLayout() {
+  const colorScheme = useColorScheme()
   return (
-    <SafeAreaProvider>
-      <RootLayoutContent />
-    </SafeAreaProvider>
+    <Theme
+      appearance={colorScheme === 'dark' ? 'dark' : 'light'}
+      accentColor="pink"
+      grayColor="slate"
+      style={{ display: 'flex', flex: 1, flexDirection: 'column', minHeight: '100vh' }}
+    >
+      <SafeAreaProvider>
+        <RootLayoutContent />
+      </SafeAreaProvider>
+    </Theme>
   )
 }

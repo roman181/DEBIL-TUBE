@@ -552,15 +552,19 @@ export const MainPageContent: React.FC<{ contentJs: string }> = ({ contentJs }) 
 
   useEffect(() => {
     if (isWeb) {
-      // The main process filters the server-rendered ytInitialData, so it needs
-      // the blocklist and the ad blocking preference before any webview starts
-      // navigating.
-      void Promise.all([
-        mainClient.setBlocklist(getBlocklistSnapshot()),
-        mainClient.setBlockAds(settings$.blockAds.peek()),
-      ])
-        .catch(() => undefined)
-        .then(() => setBlocklistSynced(true))
+      const electron = typeof window !== 'undefined' ? (window as any).electron : undefined
+      if (electron?.ipcRenderer?.invoke) {
+        // The desktop main process filters server-rendered ytInitialData.
+        // Browser web has no Electron main-process bridge, so skip this setup.
+        void Promise.all([
+          mainClient.setBlocklist(getBlocklistSnapshot()),
+          mainClient.setBlockAds(settings$.blockAds.peek()),
+        ])
+          .catch(() => undefined)
+          .then(() => setBlocklistSynced(true))
+      } else {
+        setBlocklistSynced(true)
+      }
     }
 
     // Background yt-dlp update every 2 weeks
@@ -568,9 +572,12 @@ export const MainPageContent: React.FC<{ contentJs: string }> = ({ contentJs }) 
     const now = Date.now()
     const lastUpdate = settings$.lastYtDlpUpdate.get()
     if (now - lastUpdate > TWO_WEEKS) {
-      mainClient.updateYtDlp().then(() => {
-        settings$.lastYtDlpUpdate.set(now)
-      })
+      const electron = typeof window !== 'undefined' ? (window as any).electron : undefined
+      if (electron?.ipcRenderer?.invoke) {
+        mainClient.updateYtDlp().then(() => {
+          settings$.lastYtDlpUpdate.set(now)
+        }).catch(() => undefined)
+      }
     }
 
     return onDownloadProgress((payload) => {
