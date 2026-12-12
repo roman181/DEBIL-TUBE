@@ -37,10 +37,10 @@ const donateLinks = [
   { label: 'Stripe', detail: 'donate.stripe.com', url: 'https://donate.stripe.com/cNiaEXbunbcS0oTa9P48000' },
 ]
 export const surfaceCls =
-  'overflow-hidden rounded-[24px] bg-white dark:bg-zinc-900'
-export const sectionLabelCls = 'mb-2 px-1 text-[11px] uppercase tracking-[0.18em] text-zinc-600 dark:text-zinc-500'
+  'overflow-hidden rounded-[24px] border border-pink-100/80 bg-[#FFF7FB] dark:border-fuchsia-400/15 dark:bg-[#170A1C]'
+export const sectionLabelCls = 'mb-2 px-1 text-[11px] uppercase tracking-[0.18em] text-fuchsia-700 dark:text-pink-300/70'
 export const iconWrapCls =
-  'h-10 w-10 items-center justify-center rounded-2xl bg-zinc-100 dark:bg-zinc-950'
+  'h-10 w-10 items-center justify-center rounded-2xl bg-pink-100 dark:bg-fuchsia-500/10'
 
 export type SettingsPage =
   | 'home'
