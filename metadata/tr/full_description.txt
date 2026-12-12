@@ -3,5 +3,5 @@ YouTube ve YouTube Music tek bir uygulamada. Reklamsız, arka planda oynatır.
 <h2>Nasıl çalışır</h2>
 <ul><li>https://m.youtube.com ve https://music.youtube.com adreslerini Android WebView içinde sarmalar</li><li>Reklamları engellemek ve oynatmayı geliştirmek için betikler enjekte eder</li><li>Arka planda oynatmayı desteklemek için medya kontrollerini bağlar</li></ul>
 <h2>Diğer platformlar</h2>
-NouTube; Android, iOS, Masaüstü ve tarayıcı uzantıları genelinde aynı kod tabanını paylaşır.
-Linux/macOS/Windows sürümlerini <a href="https://github.com/nonbili/NouTube-Desktop/releases">NouTube-Desktop</a> üzerinden indirin.
+DEBIL-Tube; Android, iOS, Masaüstü ve tarayıcı uzantıları genelinde aynı kod tabanını paylaşır.
+Linux/macOS/Windows sürümlerini <a href="https://github.com/nonbili/NouTube-Desktop/releases">DEBIL-Tube-Desktop</a> üzerinden indirin.

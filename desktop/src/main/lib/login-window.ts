@@ -16,5 +16,5 @@ export async function openLoginWindow() {
   })
   win.webContents.setUserAgent(getUserAgent(process.platform))
   await win.loadURL('https://www.youtube.com')
-  win.setTitle('After login, close this window and reload/restart NouTube')
+  win.setTitle('After login, close this window and reload/restart DEBIL-Tube')
 }

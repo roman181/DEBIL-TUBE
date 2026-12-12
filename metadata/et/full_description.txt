@@ -3,5 +3,5 @@ YouTube ja YouTube Music ühes rakenduses. Reklaamideta, mängib taustal.
 <h2>Kuidas see töötab</h2>
 <ul><li>Pakkib veebisaidid https://m.youtube.com ja https://music.youtube.com Android WebViewsse</li><li>Süstib skripte reklaamide blokeerimiseks ja esituse täiustamiseks</li><li>Haagib meedia juhtnupud taustal esituse toetamiseks</li></ul>
 <h2>Muud platvormid</h2>
-NouTube jagab sama koodibaasi Androidi, iOS-i, töölauaversiooni ja brauserilaienduste vahel.
-Laadi Linuxi/macOS-i/Windowsi versioonid alla lehelt <a href="https://github.com/nonbili/NouTube-Desktop/releases">NouTube-Desktop</a>.
+DEBIL-Tube jagab sama koodibaasi Androidi, iOS-i, töölauaversiooni ja brauserilaienduste vahel.
+Laadi Linuxi/macOS-i/Windowsi versioonid alla lehelt <a href="https://github.com/nonbili/NouTube-Desktop/releases">DEBIL-Tube-Desktop</a>.

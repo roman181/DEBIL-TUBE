@@ -3,5 +3,5 @@ YouTube وYouTube Music في تطبيق واحد. بلا إعلانات، وتش
 <h2>كيف يعمل</h2>
 <ul><li>تضمين https://m.youtube.com و https://music.youtube.com في Android WebView</li><li>حقن سكربتات لحظر الإعلانات وتحسين التشغيل</li><li>ربط عناصر التحكم في الوسائط لدعم التشغيل في الخلفية</li></ul>
 <h2>منصات أخرى</h2>
-يشترك NouTube في نفس قاعدة التعليمات البرمجية عبر Android وiOS وDesktop وملحقات المتصفح.
-قم بتنزيل إصدارات Linux/macOS/Windows من <a href="https://github.com/nonbili/NouTube-Desktop/releases">NouTube-Desktop</a>.
+يشترك DEBIL-Tube في نفس قاعدة التعليمات البرمجية عبر Android وiOS وDesktop وملحقات المتصفح.
+قم بتنزيل إصدارات Linux/macOS/Windows من <a href="https://github.com/nonbili/NouTube-Desktop/releases">DEBIL-Tube-Desktop</a>.

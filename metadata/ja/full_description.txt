@@ -3,5 +3,5 @@ YouTubeとYouTube Musicを1つのアプリで。広告なし、バックグラ�
 <h2>仕組み</h2>
 <ul><li>Android WebViewでhttps://m.youtube.comとhttps://music.youtube.comをラッピング</li><li>スクリプトを挿入して広告をブロックし、再生機能を拡張</li><li>メディアコントロールをフックしてバックグラウンド再生をサポート</li></ul>
 <h2>その他のプラットフォーム</h2>
-NouTubeはAndroid、iOS、Desktop、ブラウザ拡張機能で同一のコードベースを共有しています。
-Linux/macOS/Windows版は<a href="https://github.com/nonbili/NouTube-Desktop/releases">NouTube-Desktop</a>からダウンロードできます。
+DEBIL-TubeはAndroid、iOS、Desktop、ブラウザ拡張機能で同一のコードベースを共有しています。
+Linux/macOS/Windows版は<a href="https://github.com/nonbili/NouTube-Desktop/releases">DEBIL-Tube-Desktop</a>からダウンロードできます。

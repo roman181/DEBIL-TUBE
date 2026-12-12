@@ -3,5 +3,5 @@ YouTube un YouTube Music vienā lietotnē. Bez reklāmām, atskaņo fonā.
 <h2>Kā tas darbojas</h2>
 <ul><li>Ietver https://m.youtube.com un https://music.youtube.com Android WebView</li><li>Ievada skriptus, lai bloķētu reklāmas un uzlabotu atskaņošanu</li><li>Pārtver multivides vadīklas, lai nodrošinātu atskaņošanu fonā</li></ul>
 <h2>Citas platformas</h2>
-NouTube izmanto to pašu kodu bāzi operētājsistēmās Android, iOS, Desktop un pārlūka paplašinājumos.
-Lejupielādējiet Linux/macOS/Windows versijas no <a href="https://github.com/nonbili/NouTube-Desktop/releases">NouTube-Desktop</a>.
+DEBIL-Tube izmanto to pašu kodu bāzi operētājsistēmās Android, iOS, Desktop un pārlūka paplašinājumos.
+Lejupielādējiet Linux/macOS/Windows versijas no <a href="https://github.com/nonbili/NouTube-Desktop/releases">DEBIL-Tube-Desktop</a>.

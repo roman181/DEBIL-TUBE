@@ -3,5 +3,5 @@ YouTube và YouTube Music trong một ứng dụng. Không quảng cáo, phát t
 <h2>Cách thức hoạt động</h2>
 <ul><li>Nhúng https://m.youtube.com và https://music.youtube.com trong Android WebView</li><li>Chèn tập lệnh để chặn quảng cáo và cải thiện trải nghiệm phát</li><li>Liên kết trình điều khiển đa phương tiện để hỗ trợ phát trong nền</li></ul>
 <h2>Các nền tảng khác</h2>
-NouTube dùng chung mã nguồn trên Android, iOS, Desktop và tiện ích mở rộng trình duyệt.
-Tải xuống các phiên bản Linux/macOS/Windows từ <a href="https://github.com/nonbili/NouTube-Desktop/releases">NouTube-Desktop</a>.
+DEBIL-Tube dùng chung mã nguồn trên Android, iOS, Desktop và tiện ích mở rộng trình duyệt.
+Tải xuống các phiên bản Linux/macOS/Windows từ <a href="https://github.com/nonbili/NouTube-Desktop/releases">DEBIL-Tube-Desktop</a>.

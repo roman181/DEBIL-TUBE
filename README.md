@@ -1,4 +1,4 @@
-# <img src="desktop/icon.png" align="top" height="44"> NouTube
+# <img src="desktop/icon.png" align="top" height="44"> DEBIL-Tube
 
 Android, iOS, and Desktop app for YouTube and YouTube Music.
 
@@ -10,12 +10,12 @@ Install from F-Droid, or download APK from GitHub.
 [<img src="https://img.shields.io/badge/GitHub%20Releases-100000?style=for-the-badge&logo=github"
       alt="Get it on GitHub"
       hspace="16"
-      height="50">](https://github.com/nonbili/NouTube/releases/latest)
+      height="50">](https://github.com/roman181/DEBIL-TUBE/releases/latest)
 [<img src="https://img.shields.io/badge/TestFlight-0D96F6?style=for-the-badge&logo=appstore&logoColor=white"
     alt="Join the iOS beta on TestFlight"
     height="50">](https://testflight.apple.com/join/kkUdF2hV)
 
-Find Linux, macOS, Windows versions in [NouTube-Desktop](https://github.com/nonbili/NouTube-Desktop).
+Find Linux, macOS, Windows versions in [DEBIL-Tube-Desktop](https://github.com/nonbili/NouTube-Desktop).
 
 Or use the browser extension on Firefox and Chrome.
 

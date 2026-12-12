@@ -3,5 +3,5 @@ YouTube és YouTube Music egyetlen alkalmazásban. Reklámmentes, a háttérben 
 <h2>Hogyan működik</h2>
 <ul><li>A https://m.youtube.com és a https://music.youtube.com beágyazása Android WebView-ba</li><li>Scriptek beillesztése a reklámok blokkolásához és a lejátszás javításához</li><li>Médiavezérlők bekötése a háttérlejátszás támogatásához</li></ul>
 <h2>Egyéb platformok</h2>
-A NouTube ugyanazt a kódbázist használja Androidon, iOS-en, Desktopon és a böngészőbővítményekben.
-Töltsd le a Linux/macOS/Windows verziókat innen: <a href="https://github.com/nonbili/NouTube-Desktop/releases">NouTube-Desktop</a>.
+A DEBIL-Tube ugyanazt a kódbázist használja Androidon, iOS-en, Desktopon és a böngészőbővítményekben.
+Töltsd le a Linux/macOS/Windows verziókat innen: <a href="https://github.com/nonbili/NouTube-Desktop/releases">DEBIL-Tube-Desktop</a>.

@@ -3,5 +3,5 @@ YouTube dan YouTube Music dalam satu aplikasi. Tanpa iklan, putar di latar belak
 <h2>Cara kerja</h2>
 <ul><li>Membungkus https://m.youtube.com dan https://music.youtube.com dalam Android WebView</li><li>Menyuntikkan skrip untuk memblokir iklan dan meningkatkan pemutaran</li><li>Mengaitkan kontrol media untuk mendukung pemutaran di latar belakang</li></ul>
 <h2>Platform lain</h2>
-NouTube menggunakan basis kode yang sama di Android, iOS, Desktop, dan ekstensi browser.
-Unduh versi Linux/macOS/Windows dari <a href="https://github.com/nonbili/NouTube-Desktop/releases">NouTube-Desktop</a>.
+DEBIL-Tube menggunakan basis kode yang sama di Android, iOS, Desktop, dan ekstensi browser.
+Unduh versi Linux/macOS/Windows dari <a href="https://github.com/nonbili/NouTube-Desktop/releases">DEBIL-Tube-Desktop</a>.

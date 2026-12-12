@@ -3,5 +3,5 @@ YouTube en YouTube Music in één app. Reclamevrij, speelt af op de achtergrond.
 <h2>Hoe het werkt</h2>
 <ul><li>Verpakt https://m.youtube.com en https://music.youtube.com in Android WebView</li><li>Injecteert scripts om advertenties te blokkeren en weergave te verbeteren</li><li>Koppelt mediabediening om afspelen op de achtergrond te ondersteunen</li></ul>
 <h2>Andere platforms</h2>
-NouTube deelt dezelfde codebase voor Android, iOS, Desktop en browserextensies.
-Download Linux/macOS/Windows-versies via <a href="https://github.com/nonbili/NouTube-Desktop/releases">NouTube-Desktop</a>.
+DEBIL-Tube deelt dezelfde codebase voor Android, iOS, Desktop en browserextensies.
+Download Linux/macOS/Windows-versies via <a href="https://github.com/nonbili/NouTube-Desktop/releases">DEBIL-Tube-Desktop</a>.

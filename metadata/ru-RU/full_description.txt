@@ -3,5 +3,5 @@ YouTube и YouTube Music в одном приложении. Без реклам
 <h2>Как это работает</h2>
 <ul><li>Встраивание https://m.youtube.com и https://music.youtube.com в Android WebView</li><li>Внедрение скриптов для блокировки рекламы и улучшения воспроизведения</li><li>Перехват элементов управления мультимедиа для поддержки фонового воспроизведения</li></ul>
 <h2>Другие платформы</h2>
-NouTube использует единую кодовую базу для Android, iOS, Desktop и браузерных расширений.
-Скачать версии для Linux/macOS/Windows можно со страницы <a href="https://github.com/nonbili/NouTube-Desktop/releases">NouTube-Desktop</a>.
+DEBIL-Tube использует единую кодовую базу для Android, iOS, Desktop и браузерных расширений.
+Скачать версии для Linux/macOS/Windows можно со страницы <a href="https://github.com/nonbili/NouTube-Desktop/releases">DEBIL-Tube-Desktop</a>.

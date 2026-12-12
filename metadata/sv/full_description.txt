@@ -3,5 +3,5 @@ YouTube och YouTube Music i en app. Inga annonser, spelas i bakgrunden.
 <h2>Hur det fungerar</h2>
 <ul><li>Kapsla in https://m.youtube.com och https://music.youtube.com i Android WebView</li><li>Injicera skript för att blockera annonser och förbättra uppspelningen</li><li>Koppla mediakontroller för att stödja bakgrundsuppspelning</li></ul>
 <h2>Andra plattformar</h2>
-NouTube delar samma kodbas över Android, iOS, Desktop och webbläsartillägg.
-Ladda ner versioner för Linux/macOS/Windows från <a href="https://github.com/nonbili/NouTube-Desktop/releases">NouTube-Desktop</a>.
+DEBIL-Tube delar samma kodbas över Android, iOS, Desktop och webbläsartillägg.
+Ladda ner versioner för Linux/macOS/Windows från <a href="https://github.com/nonbili/NouTube-Desktop/releases">DEBIL-Tube-Desktop</a>.

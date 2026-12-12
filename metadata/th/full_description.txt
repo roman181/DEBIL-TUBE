@@ -3,5 +3,5 @@ YouTube และ YouTube Music ในแอปเดียว ไม่มี�
 <h2>หลักการทำงาน</h2>
 <ul><li>ครอบ https://m.youtube.com และ https://music.youtube.com ใน Android WebView</li><li>แทรกสคริปต์เพื่อบล็อกโฆษณาและปรับปรุงการเล่น</li><li>เชื่อมต่อการควบคุมสื่อเพื่อรองรับการเล่นในพื้นหลัง</li></ul>
 <h2>แพลตฟอร์มอื่นๆ</h2>
-NouTube ใช้ฐานโค้ดเดียวกันทั้งบน Android, iOS, Desktop และส่วนขยายเบราว์เซอร์
-ดาวน์โหลดเวอร์ชัน Linux/macOS/Windows ได้จาก <a href="https://github.com/nonbili/NouTube-Desktop/releases">NouTube-Desktop</a>.
+DEBIL-Tube ใช้ฐานโค้ดเดียวกันทั้งบน Android, iOS, Desktop และส่วนขยายเบราว์เซอร์
+ดาวน์โหลดเวอร์ชัน Linux/macOS/Windows ได้จาก <a href="https://github.com/nonbili/NouTube-Desktop/releases">DEBIL-Tube-Desktop</a>.

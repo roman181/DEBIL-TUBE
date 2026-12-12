@@ -89,7 +89,7 @@ export const SettingsModalTabSync = () => {
     if (!switchBackup) return
     try {
       // A fresh name each time: native saves refuse a file already in the cache.
-      await saveFile(`NouTube_bookmarks_${Date.now()}.csv`, switchBackup.bookmarksCsv)
+      await saveFile(`DEBIL-Tube_bookmarks_${Date.now()}.csv`, switchBackup.bookmarksCsv)
       await saveFile(settingsBackupFilename(), switchBackup.settingsJson)
     } catch (error) {
       setActionError(getErrorMessage(error))
@@ -150,7 +150,7 @@ export const SettingsModalTabSync = () => {
     }
   }
 
-  // The subscription follows the NouTube account, not the Apple ID, so make
+  // The subscription follows the DEBIL-Tube account, not the Apple ID, so make
   // the account it binds to explicit before StoreKit takes over.
   const confirmAccountBinding = () =>
     new Promise<boolean>((resolve) => {
@@ -250,7 +250,7 @@ export const SettingsModalTabSync = () => {
                   href="https://noutube.inks.page/auth/app"
                   target="_blank"
                 >
-                  Login NouTube
+                  Login DEBIL-Tube
                 </NouLink>
               </View>
             </View>

@@ -3,5 +3,5 @@ YouTube e YouTube Music in un'unica app. Senza pubblicità, in background.
 <h2>Come funziona</h2>
 <ul><li>Incorpora https://m.youtube.com e https://music.youtube.com in Android WebView</li><li>Inietta script per bloccare la pubblicità e migliorare la riproduzione</li><li>Intercetta i controlli multimediali per supportare la riproduzione in background</li></ul>
 <h2>Altre piattaforme</h2>
-NouTube condivide lo stesso codice sorgente tra Android, iOS, Desktop ed estensioni per browser.
-Scarica le versioni per Linux/macOS/Windows da <a href="https://github.com/nonbili/NouTube-Desktop/releases">NouTube-Desktop</a>.
+DEBIL-Tube condivide lo stesso codice sorgente tra Android, iOS, Desktop ed estensioni per browser.
+Scarica le versioni per Linux/macOS/Windows da <a href="https://github.com/nonbili/NouTube-Desktop/releases">DEBIL-Tube-Desktop</a>.

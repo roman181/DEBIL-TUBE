@@ -3,5 +3,5 @@
 <h2>運作原理</h2>
 <ul><li>以 Android WebView 封裝 https://m.youtube.com 與 https://music.youtube.com</li><li>注入腳本以阻擋廣告並增強播放體驗</li><li>攔截媒體控制以支援背景播放</li></ul>
 <h2>其他平台</h2>
-NouTube 在 Android、iOS、Desktop 及瀏覽器擴充功能上共用同一套程式碼庫。
-從 <a href="https://github.com/nonbili/NouTube-Desktop/releases">NouTube-Desktop</a> 下載 Linux/macOS/Windows 版本。
+DEBIL-Tube 在 Android、iOS、Desktop 及瀏覽器擴充功能上共用同一套程式碼庫。
+從 <a href="https://github.com/nonbili/NouTube-Desktop/releases">DEBIL-Tube-Desktop</a> 下載 Linux/macOS/Windows 版本。

@@ -70,7 +70,7 @@ def render(platform, config, index, feature):
     icon_mask = Image.new('L', icon.size)
     ImageDraw.Draw(icon_mask).rounded_rectangle((0, 0, icon_size, icon_size), radius=icon_size*.24, fill=255)
     image.paste(icon, (left, round(62*scale)), icon_mask)
-    draw.text((left + icon_size + round(18*scale), round(72*scale)), 'NouTube', font=font(round(36*scale), True), fill='#8adcec')
+    draw.text((left + icon_size + round(18*scale), round(72*scale)), 'DEBIL-Tube', font=font(round(36*scale), True), fill='#8adcec')
 
     title_y = round(158*scale)
     draw.multiline_text((left, title_y), title, font=font(round(108*scale), True), fill='white', spacing=round(7*scale))
@@ -136,7 +136,7 @@ def main():
                         for i, output in enumerate(outputs, 1))
         galleries.append(f'<section><h2>{dict(ios="iPhone", ipad="iPad", android="Android")[platform]}</h2><div class="gallery">{cards}</div></section>')
     (ROOT / 'manifest.json').write_text(json.dumps(manifest, indent=2)+'\n')
-    (ROOT / 'preview.html').write_text('''<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>NouTube store screenshots</title><style>body{margin:0;padding:40px;background:#07131d;color:white;font:16px system-ui}h1{margin:0 0 12px}p{color:#a9c3d4}section{margin:40px 0}.gallery{display:grid;grid-template-columns:repeat(6,minmax(160px,1fr));gap:16px;overflow:auto}.gallery img{display:block;width:100%;border:1px solid #274052;border-radius:12px}a{color:inherit}@media(max-width:900px){body{padding:20px}.gallery{grid-template-columns:repeat(3,minmax(140px,1fr))}}</style><h1>NouTube store screenshots</h1><p>Actual Android, iPhone, and iPad captures. Click a screenshot to view the full-resolution export.</p>''' + ''.join(galleries) + '</html>')
+    (ROOT / 'preview.html').write_text('''<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DEBIL-Tube store screenshots</title><style>body{margin:0;padding:40px;background:#07131d;color:white;font:16px system-ui}h1{margin:0 0 12px}p{color:#a9c3d4}section{margin:40px 0}.gallery{display:grid;grid-template-columns:repeat(6,minmax(160px,1fr));gap:16px;overflow:auto}.gallery img{display:block;width:100%;border:1px solid #274052;border-radius:12px}a{color:inherit}@media(max-width:900px){body{padding:20px}.gallery{grid-template-columns:repeat(3,minmax(140px,1fr))}}</style><h1>DEBIL-Tube store screenshots</h1><p>Actual Android, iPhone, and iPad captures. Click a screenshot to view the full-resolution export.</p>''' + ''.join(galleries) + '</html>')
     print(f'Rendered {len(manifest)} store screenshots.')
 
 
