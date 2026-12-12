@@ -1,7 +1,0 @@
-YouTube y YouTube Music en una sola app. Sin anuncios y en segundo plano.
-<ul><li>Reproducción sin anuncios y en segundo plano, con Picture-in-Picture y temporizador de apagado</li><li>SponsorBlock</li><li>Gestiona lista de seguimiento, biblioteca de música e historial sin iniciar sesión</li><li>Descarga vídeos</li><li>Lector de feeds RSS para canales de YouTube</li><li>Control de distracciones (oculta Shorts, comentarios y más)</li><li>Lista de bloqueo de canales y palabras clave</li><li>Chat en directo, pista de audio original y traducción de comentarios en el dispositivo</li><li>Personaliza con CSS y scripts de usuario</li></ul>
-<h2>Cómo funciona</h2>
-<ul><li>Integra https://m.youtube.com y https://music.youtube.com en Android WebView</li><li>Inyecta scripts para bloquear anuncios y mejorar la reproducción</li><li>Intercepta los controles multimedia para permitir la reproducción en segundo plano</li></ul>
-<h2>Otras plataformas</h2>
-DEBIL-Tube comparte la misma base de código en Android, iOS, Desktop y extensiones de navegador.
-Descarga las versiones para Linux/macOS/Windows desde <a href="https://github.com/nonbili/NouTube-Desktop/releases">DEBIL-Tube-Desktop</a>.

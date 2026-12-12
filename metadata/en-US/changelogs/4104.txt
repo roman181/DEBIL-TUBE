@@ -1,3 +1,0 @@
-- fix media metadata key to work with scrobbler
-- do not restore last playing when opening from shared link
-- support exporting bookmarks

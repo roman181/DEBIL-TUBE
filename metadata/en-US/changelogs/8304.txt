@@ -1,1 +1,0 @@
-- Avoid crash when notification service is unavailable
