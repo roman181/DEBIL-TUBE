@@ -46,10 +46,10 @@ import { ToolbarButtonOrderList } from './ToolbarButtonOrderList'
 const themes = [null, 'dark', 'light'] as const
 const headerPositions = ['top', 'bottom'] as const
 const surfaceCls =
-  'overflow-hidden rounded-[24px] border border-pink-100/80 bg-[#FFF7FB] dark:border-fuchsia-400/15 dark:bg-[#170A1C]'
-const sectionLabelCls = 'mb-2 px-1 text-[11px] uppercase tracking-[0.18em] text-fuchsia-700 dark:text-pink-300/70'
+  'overflow-hidden rounded-[24px] bg-white dark:bg-zinc-900'
+const sectionLabelCls = 'mb-2 px-1 text-[11px] uppercase tracking-[0.18em] text-zinc-600 dark:text-zinc-500'
 const iconWrapCls =
-  'h-10 w-10 items-center justify-center rounded-2xl bg-pink-100 dark:bg-fuchsia-500/10'
+  'h-10 w-10 items-center justify-center rounded-2xl bg-zinc-100 dark:bg-zinc-950'
 
 const translationLanguageNames: Record<string, string> = {
   af: 'Afrikaans',
@@ -191,11 +191,11 @@ const SettingsToggleRow: React.FC<{
         <Switch
           value={value}
           onValueChange={onPress}
-          trackColor={{ false: tw('zinc-600'), true: tw('pink-600') }}
-          thumbColor={value ? tw('pink-50') : tw('zinc-100')}
+          trackColor={{ false: tw('zinc-600'), true: tw('blue-700') }}
+          thumbColor={value ? tw('blue-50') : tw('zinc-100')}
           {...Platform.select({
             web: {
-              activeThumbColor: tw('pink-50'),
+              activeThumbColor: tw('blue-50'),
             },
           })}
         />

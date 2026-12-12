@@ -15,7 +15,6 @@ import { applyPalette, getDynamicPalette } from '@/lib/dynamic-palette'
 import { dynamicPalette$ } from '@/lib/theme'
 import { syncFeedNotificationTask } from '@/lib/feed-notifications'
 import { useWindowControlsInsets } from '@/lib/hooks/useWindowControlsInsets'
-import { RadixTheme } from '@/lib/radix-theme'
 
 function RootLayoutContent() {
   const feedsEnabled = useValue(settings$.feedsEnabled)
@@ -93,10 +92,8 @@ function RootLayoutContent() {
 
 export default function RootLayout() {
   return (
-    <RadixTheme>
-      <SafeAreaProvider>
-        <RootLayoutContent />
-      </SafeAreaProvider>
-    </RadixTheme>
+    <SafeAreaProvider>
+      <RootLayoutContent />
+    </SafeAreaProvider>
   )
 }

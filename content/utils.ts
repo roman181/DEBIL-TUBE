@@ -1,7 +1,7 @@
 export function emit(type: string, data?: any) {
   if (window.NouTubeI) {
     window.NouTubeI.onMessage(JSON.stringify({ type, data }))
-  } else if (window.electron?.ipcRenderer?.sendToHost) {
+  } else if (window.electron) {
     window.electron.ipcRenderer.sendToHost(type, data)
   }
 }

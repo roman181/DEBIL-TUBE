@@ -93,9 +93,12 @@ export function intercept() {
   // extension's, where an unused expect-error would itself fail the build.
   // @ts-ignore
   window.fetch = async (...args) => {
-    const request = args[0]
+    const domArgs = args as unknown as Parameters<typeof winFetch>
+    const request = domArgs[0]
     const url = request instanceof Request ? request.url : request.toString()
-    let res = await winFetch(...((window as any).NouTubeNoAdRequests && adsBlocked() ? await noAdFetchArgs(args) : args))
+    let res = await winFetch(...((window as any).NouTubeNoAdRequests && adsBlocked()
+      ? await noAdFetchArgs(domArgs)
+      : domArgs))
     // Relative to the page, as fetch itself resolves it: without a base a relative
     // url throws here and turns a response that arrived fine into a rejection.
     const match = new URL(url, location.origin).pathname.match(RE_INTERCEPT)

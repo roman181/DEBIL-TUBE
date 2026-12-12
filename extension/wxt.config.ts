@@ -47,6 +47,20 @@ const appReplacements = new Map([
  * `"sideEffects": false`, so Rollup drops the require() that registers
  * View/Text/etc. into the interop registry and every className is silently lost.
  */
+// Expo Font's web entry imports serverContext.web.js, whose Node-only
+// AsyncLocalStorage dependency is unnecessary in browser bundles.
+// Pre-resolve the relative serverContext specifier to its browser-safe no-op.
+const expoFontBrowserContext = (): Plugin => ({
+  name: 'expo-font-browser-context',
+  enforce: 'pre',
+  resolveId(source, importer) {
+    if (source === './serverContext' && importer?.replace(/\\/g, '/').includes('/expo-font/build/')) {
+      return resolve(importer, '../serverContext.js')
+    }
+    return null
+  },
+})
+
 const keepCssInteropSideEffects = (): Plugin => ({
   name: 'keep-css-interop-side-effects',
   enforce: 'pre',
@@ -86,6 +100,7 @@ export default defineConfig({
     plugins: [
       rewriteRootAliases,
       replaceAppModules,
+      expoFontBrowserContext(),
       keepCssInteropSideEffects(),
       react({
         babel: {
@@ -100,6 +115,7 @@ export default defineConfig({
       alias: {
         'noutube-root': rootDir,
         'expo-modules-core-polyfill': resolve(rootDir, 'node_modules/expo-modules-core/src/polyfill/index.web.ts'),
+        '@react-native/assets-registry/registry': 'react-native-web/asset-registry',
       },
     },
   }),

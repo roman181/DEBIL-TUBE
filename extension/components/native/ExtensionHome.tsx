@@ -80,7 +80,10 @@ const ExtensionHeader: React.FC<{
   const showPlaybackQualityControl = useValue(settings$.showPlaybackQualityControl)
 
   return (
-    <View className="z-10 flex-row items-center border-b border-zinc-300 bg-zinc-100 px-2 py-1 dark:border-zinc-800 dark:bg-zinc-900">
+    <View className="z-10 flex-row items-center border-b border-pink-200/80 bg-[#fff7fb] px-2 py-1 shadow-sm dark:border-fuchsia-400/20 dark:bg-[#120817]">
+      <View className="mr-1 h-9 items-center justify-center rounded-xl border border-pink-300/70 bg-gradient-to-r from-pink-500 to-violet-600 px-2.5 dark:border-fuchsia-300/30">
+        <NouText className="text-xs font-black tracking-wider text-white">DEBIL</NouText>
+      </View>
       <ToolButton
         name="video-library"
         label={t('extension.library')}
