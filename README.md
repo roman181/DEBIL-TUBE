@@ -65,3 +65,21 @@ Translation is supported by [Weblate](https://hosted.weblate.org/projects/noutub
 ## Note
 
 We're not affiliated with any .org websites.
+
+<!-- omgithub:readme:start -->
+## 🚀 Build, play, and remix with OMGithub
+
+**Remixed using [OMGithub.com](https://go.ondev.store/).**
+
+[![OMGithub](https://img.shields.io/badge/OMGithub-Open%20project-orange?style=for-the-badge)](https://go.ondev.store/roman181/DEBIL-TUBE)
+[![GitHub](https://img.shields.io/badge/GitHub-Source-181717?logo=github&style=for-the-badge)](https://github.com/roman181/DEBIL-TUBE)
+
+- 🎮 [Open the project](https://go.ondev.store/roman181/DEBIL-TUBE).
+- ✨ [Remix this project](https://go.ondev.store/roman181/DEBIL-TUBE?remix=1).
+- 💻 [Explore the source](https://github.com/roman181/DEBIL-TUBE).
+- 🛠️ [Check build runs](https://github.com/roman181/DEBIL-TUBE/actions).
+- 🐛 [Report an issue](https://github.com/roman181/DEBIL-TUBE/issues).
+- 👤 [Explore the creator's projects](https://go.ondev.store/roman181).
+- 🌍 [Create with OMGithub](https://go.ondev.store/).
+- 🧬 [Explore the remix source](https://github.com/roman181/DEBIL-TUBE).
+<!-- omgithub:readme:end -->
