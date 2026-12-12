@@ -141,7 +141,7 @@ export const NouHeader: React.FC<{ getNoutube: () => any }> = ({ getNoutube }) =
   const isSidebarLayout = isWeb && isHorizontal
   const colorScheme = useColorScheme()
   const isDark = colorScheme !== 'light'
-  const headerControlColor = isDark ? '#FF4FD8' : '#D81B78'
+  const headerControlColor = isDark ? '#818CF8' : '#4F46E5'
 
   useEffect(() => {
     const webview = getNoutube()
@@ -307,10 +307,10 @@ export const NouHeader: React.FC<{ getNoutube: () => any }> = ({ getNoutube }) =
     const source = buildUserScriptExecutionSource(script)
     try {
       void Promise.resolve(webview?.executeJavaScript?.(source)).catch((error) => {
-        console.error('[NouTube user script execute] ' + script.name, error)
+        console.error('[DEBIL-Tube user script execute] ' + script.name, error)
       })
     } catch (error) {
-      console.error('[NouTube user script execute] ' + script.name, error)
+      console.error('[DEBIL-Tube user script execute] ' + script.name, error)
     }
   }
 
@@ -426,7 +426,7 @@ export const NouHeader: React.FC<{ getNoutube: () => any }> = ({ getNoutube }) =
       ]}
       onLayout={(e) => ui$.headerHeight.set(e.nativeEvent.layout.height)}
       className={clsx(
-        'flex-row justify-between px-2 py-1 border-b border-pink-200/80 dark:border-fuchsia-400/25',
+        'flex-row justify-between px-2 py-1 border-b border-indigo-200/80 dark:border-indigo-400/25',
         isWeb && 'lg:w-14 lg:flex-none lg:flex-col lg:px-1 lg:py-2',
         isWeb &&
           autoHideSidebar &&

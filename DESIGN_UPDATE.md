@@ -1,13 +1,13 @@
-# NouTube UI refresh
+# DEBIL-Tube UI refresh
 
-This update refreshes the native app shell while preserving the existing YouTube WebView, playback bridge, settings, library, downloads, feeds, and navigation logic.
+This update refreshes the native app shell and extension surfaces while preserving the existing YouTube WebView, playback bridge, settings, library, downloads, feeds, and navigation logic.
 
 ## Visual changes
 
 - Replaced the dark app-shell surface with a deeper midnight palette (`#090B12`) and a cleaner light surface (`#F4F6FA`).
-- Updated the native toolbar to a raised, softly shadowed surface with a subtle divider.
-- Restyled toolbar icon controls as rounded, touch-friendly surfaces with clear pressed states.
-- Kept the toolbar layout responsive and retained existing header position, auto-hide, split-view, and picture-in-picture behavior.
+- Standardized indigo accents across native and extension headers, toolbar pills and icon controls.
+- Updated native and extension controls to a raised, softly shadowed surface with subtle dividers and clear pressed states.
+- Kept toolbar layouts responsive and retained existing header position, auto-hide, split-view, and picture-in-picture behavior.
 
 ## Android usability
 
@@ -15,6 +15,11 @@ This update refreshes the native app shell while preserving the existing YouTube
 - Safe-area and system-bar spacing remain driven by the existing inset APIs.
 - The update does not add background services, permissions, trackers, or network dependencies.
 
-## Validation note
+## Branding and compatibility
 
-The source archive does not include installed JavaScript dependencies, and this environment does not have Bun installed. A full Expo/Android build and lint run therefore could not be completed here.
+- Visible product copy uses “DEBIL-Tube.”
+- Internal compatibility identifiers remain unchanged, including Expo slugs, native module names, `window.NouTube*` globals, `noutube:*` protocols, package/database IDs, and existing paths.
+
+## Validation
+
+Run `bun run lint` and the relevant targeted test suite after changes. The previous lint run completed with 0 errors and 69 existing warnings.

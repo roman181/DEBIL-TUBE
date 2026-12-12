@@ -8,7 +8,7 @@ const desktopMode = 'expo.modules.noutubeview.nouController.updateDesktopMode(th
 const activity = (body = '') => `class MainActivity : ReactActivity() {\n${body}\n}`
 
 async function applyMainActivity(contents: string) {
-  const config: ExportedConfig = withAndroidPlugin({ name: 'NouTube', slug: 'noutube' })
+  const config: ExportedConfig = withAndroidPlugin({ name: 'DEBIL-Tube', slug: 'noutube' })
   const result = await config.mods!.android!.mainActivity!({
     ...config,
     modRawConfig: config,
@@ -50,7 +50,7 @@ describe('Android display metrics compatibility', () => {
 })
 
 it('enables extraction through Gradle packaging and replaces an existing false value', async () => {
-  const config: ExportedConfig = withAndroidPlugin({ name: 'NouTube', slug: 'noutube' })
+  const config: ExportedConfig = withAndroidPlugin({ name: 'DEBIL-Tube', slug: 'noutube' })
   const input = {
     ...config,
     modRawConfig: config,

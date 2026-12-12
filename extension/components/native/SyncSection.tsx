@@ -95,7 +95,7 @@ export const SyncSection = () => {
                 onPress={() =>
                   void run(async () => {
                     const backup = snapshot!.switchBackup!
-                    await saveFile(`NouTube_bookmarks_${Date.now()}.csv`, backup.bookmarksCsv)
+                    await saveFile(`DEBIL-Tube_bookmarks_${Date.now()}.csv`, backup.bookmarksCsv)
                     await saveFile(settingsBackupFilename(), backup.settingsJson)
                   })
                 }
