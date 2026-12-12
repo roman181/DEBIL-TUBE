@@ -7,6 +7,7 @@ import {
   createSettingsBackup,
   exportSettingsJson,
   parseSettingsBackup,
+  settingsBackupFilename,
   SETTINGS_BACKUP_KIND,
   SETTINGS_BACKUP_VERSION,
 } from './settings-transfer'
@@ -35,6 +36,10 @@ describe('settings transfer', () => {
     expect(() => parseSettingsBackup(JSON.stringify({ kind: SETTINGS_BACKUP_KIND, version: 1 }))).toThrow(
       'Nothing to import',
     )
+  })
+
+  it('uses the DEBIL-Tube name in exported filenames', () => {
+    expect(settingsBackupFilename()).toMatch(/^DEBIL-Tube_settings_\d+\.json$/)
   })
 
   it('fills defaults for settings missing from the file', () => {

@@ -15,7 +15,7 @@ export const AntButton = ({ color, name, size = 24, style, ...props }: IconButto
 
   return (
     <Pressable
-      className="h-11 w-11 items-center justify-center rounded-2xl bg-indigo-100/80 dark:bg-indigo-500/[0.10] border border-indigo-200/70 dark:border-indigo-400/20 active:bg-indigo-200 dark:active:bg-indigo-500/[0.22]"
+      className="h-11 w-11 items-center justify-center rounded-2xl bg-pink-100/80 dark:bg-fuchsia-500/[0.10] border border-pink-200/70 dark:border-fuchsia-400/20 active:bg-pink-200 dark:active:bg-fuchsia-500/[0.22]"
       style={(state) => (typeof style === 'function' ? style(state) : style)}
       {...props}
     >
@@ -31,7 +31,7 @@ export const MaterialButton = ({ color, name, size = 24, style, ...props }: Icon
 
   return (
     <Pressable
-      className="h-11 w-11 items-center justify-center rounded-2xl bg-indigo-100/80 dark:bg-indigo-500/[0.10] border border-indigo-200/70 dark:border-indigo-400/20 active:bg-indigo-200 dark:active:bg-indigo-500/[0.22]"
+      className="h-11 w-11 items-center justify-center rounded-2xl bg-pink-100/80 dark:bg-fuchsia-500/[0.10] border border-pink-200/70 dark:border-fuchsia-400/20 active:bg-pink-200 dark:active:bg-fuchsia-500/[0.22]"
       style={(state) => (typeof style === 'function' ? style(state) : style)}
       {...props}
     >
@@ -47,7 +47,7 @@ export const MaterialCommunityButton = ({ color, name, size = 24, style, ...prop
 
   return (
     <Pressable
-      className="h-11 w-11 items-center justify-center rounded-2xl bg-indigo-100/80 dark:bg-indigo-500/[0.10] border border-indigo-200/70 dark:border-indigo-400/20 active:bg-indigo-200 dark:active:bg-indigo-500/[0.22]"
+      className="h-11 w-11 items-center justify-center rounded-2xl bg-pink-100/80 dark:bg-fuchsia-500/[0.10] border border-pink-200/70 dark:border-fuchsia-400/20 active:bg-pink-200 dark:active:bg-fuchsia-500/[0.22]"
       style={(state) => (typeof style === 'function' ? style(state) : style)}
       {...props}
     >

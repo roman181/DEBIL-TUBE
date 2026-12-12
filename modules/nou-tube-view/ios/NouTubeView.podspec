@@ -1,8 +1,8 @@
 Pod::Spec.new do |s|
   s.name           = 'NouTubeView'
   s.version        = '1.0.0'
-  s.summary        = 'The DEBIL-Tube web view and its native surface.'
-  s.description    = 'The DEBIL-Tube web view and its native surface.'
+  s.summary        = 'The NouTube web view and its native surface.'
+  s.description    = 'The NouTube web view and its native surface.'
   s.author         = 'Nonbili'
   s.homepage       = 'https://github.com/rnons/noutube'
   s.platforms      = { :ios => '16.4' }

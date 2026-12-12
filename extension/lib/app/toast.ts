@@ -5,7 +5,7 @@
  */
 export function showToast(msg: string) {
   if (typeof document === 'undefined') {
-    console.log('[DEBIL-Tube]', msg)
+    console.log('[NouTube]', msg)
     return
   }
 

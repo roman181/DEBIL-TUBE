@@ -74,19 +74,8 @@ export const AppShell: React.FC<{ children: ReactNode; className?: string }> = (
   return (
     <SnapshotContext.Provider value={state}>
       <SafeAreaProvider>
-        <Theme
-          className="h-screen"
-          appearance={theme ?? getSystemColorScheme()}
-          accentColor="indigo"
-          grayColor="slate"
-        >
-          <View
-            className={clsx(
-              'h-full bg-[#f7f8fc] dark:bg-[#080a12]',
-              '[&_*]:selection:bg-indigo-200 [&_*]:selection:text-indigo-950',
-              className,
-            )}
-          >
+        <Theme className="h-screen" appearance={theme ?? getSystemColorScheme()} accentColor="gray" grayColor="slate">
+          <View className={clsx('h-full bg-zinc-100 dark:bg-gray-950', className)}>
             {nIf(projectionReady && iconFontsReady, children)}
             {nIf(
               !projectionReady || !iconFontsReady,
