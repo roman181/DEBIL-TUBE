@@ -37,6 +37,9 @@ for rel, size in targets.items():
     path = root / rel
     path.parent.mkdir(parents=True, exist_ok=True)
     src.resize((size, size), Image.LANCZOS).save(path)
+# Android TV banner (320x180, center crop)
+banner = src.crop((0, src.height // 2 - src.width * 9 // 32, src.width, src.height // 2 + src.width * 9 // 32))
+banner.resize((320, 180), Image.LANCZOS).save(root / "assets/images/tv-banner.png")
 tmp.unlink()
 print("DEBIL-TUBE icons installed")
 
