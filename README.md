@@ -1,4 +1,4 @@
-# <img src="desktop/icon.png" align="top" height="44"> DEBIL-Tube
+# <img src="desktop/icon.png" align="top" height="44"> DEBIL-TUBE
 
 Android, iOS, and Desktop app for YouTube and YouTube Music.
 
@@ -6,16 +6,16 @@ Install from F-Droid, or download APK from GitHub.
 
 [<img src="https://img.shields.io/badge/F--Droid-1976D2?style=for-the-badge&logo=f-droid"
     alt="Get it on F-Droid"
-    height="80">](https://f-droid.org/packages/jp.nonbili.noutube)
+    height="50">](https://f-droid.org/packages/jp.nonbili.noutube)
 [<img src="https://img.shields.io/badge/GitHub%20Releases-100000?style=for-the-badge&logo=github"
       alt="Get it on GitHub"
       hspace="16"
-      height="50">](https://github.com/roman181/DEBIL-TUBE/releases/latest)
+      height="50">](https://github.com/nonbili/DEBIL-TUBE/releases/latest)
 [<img src="https://img.shields.io/badge/TestFlight-0D96F6?style=for-the-badge&logo=appstore&logoColor=white"
     alt="Join the iOS beta on TestFlight"
     height="50">](https://testflight.apple.com/join/kkUdF2hV)
 
-Find Linux, macOS, Windows versions in [DEBIL-Tube-Desktop](https://github.com/nonbili/NouTube-Desktop).
+Find Linux, macOS, Windows versions in [DEBIL-TUBE-Desktop](https://github.com/nonbili/DEBIL-TUBE-Desktop).
 
 Or use the browser extension on Firefox and Chrome.
 
@@ -29,16 +29,18 @@ Or use the browser extension on Firefox and Chrome.
 
 ## Features
 
-- No ads
-- Plays in the background
+- No ads, with SponsorBlock support
+- Background playback, Picture-in-Picture, and sleep timer
 - Manage video/music library without login
 - Manage watch history without login
-- Download video
+- Download videos
 - RSS feed reader for YouTube channels
-- Hide shorts
+- Distraction controls (hide Shorts, comments, and more)
+- Channel and keyword blocklist
 - Live chat
 - Play original audio
-- Customize with CSS
+- On-device comment translation
+- Customize with CSS and user scripts
 
 ## How it works
 
@@ -52,11 +54,9 @@ Or use the browser extension on Firefox and Chrome.
 
 <img src="metadata/en-US/images/phoneScreenshots/4.jpg" width="240" alt="Distraction controls"> <img src="metadata/en-US/images/phoneScreenshots/5.jpg" width="240" alt="Content filters"> <img src="metadata/en-US/images/phoneScreenshots/6.jpg" width="240" alt="Playback controls">
 
-[Android and iOS store screenshots](metadata/en-US/screenshots/README.md)
-
 ## Contributing
 
-You can find [contributing instructions here](/CONTRIBUTING.md)
+You can find [contributing instructions here](/CONTRIBUTING.md).
 
 ## Translation
 
@@ -66,20 +66,11 @@ Translation is supported by [Weblate](https://hosted.weblate.org/projects/noutub
 
 We're not affiliated with any .org websites.
 
-<!-- omgithub:readme:start -->
-## 🚀 Build, play, and remix with OMGithub
+## License
 
-**Remixed using [OMGithub.com](https://go.ondev.store/).**
+See [LICENSE](/LICENSE).
 
-[![OMGithub](https://img.shields.io/badge/OMGithub-Open%20project-orange?style=for-the-badge)](https://go.ondev.store/roman181/DEBIL-TUBE)
-[![GitHub](https://img.shields.io/badge/GitHub-Source-181717?logo=github&style=for-the-badge)](https://github.com/roman181/DEBIL-TUBE)
 
-- 🎮 [Open the project](https://go.ondev.store/roman181/DEBIL-TUBE).
-- ✨ [Remix this project](https://go.ondev.store/roman181/DEBIL-TUBE?remix=1).
-- 💻 [Explore the source](https://github.com/roman181/DEBIL-TUBE).
-- 🛠️ [Check build runs](https://github.com/roman181/DEBIL-TUBE/actions).
-- 🐛 [Report an issue](https://github.com/roman181/DEBIL-TUBE/issues).
-- 👤 [Explore the creator's projects](https://go.ondev.store/roman181).
-- 🌍 [Create with OMGithub](https://go.ondev.store/).
-- 🧬 [Explore the remix source](https://github.com/roman181/DEBIL-TUBE).
-<!-- omgithub:readme:end -->
+## DEBIL-TUBE Fork
+
+DEBIL-TUBE is a fork of [NouTube](https://github.com/nonbili/NouTube) with Premium Chrome design. Licensed under AGPL-3.0; source code must remain available under the same license.
