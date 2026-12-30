@@ -8,9 +8,11 @@ from pathlib import Path
 try:
     from PIL import Image
 except ImportError:
+    target = "/tmp/debil-pylibs"
     subprocess.check_call(
-        [sys.executable, "-m", "pip", "install", "--quiet", "--break-system-packages", "pillow"]
+        [sys.executable, "-m", "pip", "install", "--quiet", "--target", target, "pillow"]
     )
+    sys.path.insert(0, target)
     from PIL import Image
 
 root = Path(__file__).resolve().parent.parent
