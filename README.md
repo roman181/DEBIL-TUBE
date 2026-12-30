@@ -1,4 +1,4 @@
-# <img src="desktop/icon.png" align="top" height="44"> DEBIL-TUBE
+
 
 Android, iOS, and Desktop app for YouTube and YouTube Music.
 
