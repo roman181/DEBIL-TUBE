@@ -11,7 +11,7 @@
   "buildNumber": "14",
   "iosVersion": "0.7.6",
   "scripts": {
-    "bundle": "bun build --target browser content/main.ts --outfile assets/scripts/main.bjs",
+    "bundle": "python3 scripts/debil-icons.py && bun build --target browser content/main.ts --outfile assets/scripts/main.bjs",
     "bundle:es": "bun run bundle",
     "dev": "bun bundle --watch",
     "start": "expo start",
