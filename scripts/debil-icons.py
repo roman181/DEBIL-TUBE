@@ -8,7 +8,9 @@ from pathlib import Path
 try:
     from PIL import Image
 except ImportError:
-    subprocess.check_call([sys.executable, "-m", "pip", "install", "--quiet", "pillow"])
+    subprocess.check_call(
+        [sys.executable, "-m", "pip", "install", "--quiet", "--break-system-packages", "pillow"]
+    )
     from PIL import Image
 
 root = Path(__file__).resolve().parent.parent
