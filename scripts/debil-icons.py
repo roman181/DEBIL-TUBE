@@ -39,3 +39,29 @@ for rel, size in targets.items():
     src.resize((size, size), Image.LANCZOS).save(path)
 tmp.unlink()
 print("DEBIL-TUBE icons installed")
+
+# CI fix: the newest build-tools dir may lack lib/apksigner.jar (partial
+# install), which breaks the sign step. Link it from an older complete one.
+import os
+
+for sdk in (os.environ.get("ANDROID_HOME"), "/usr/local/lib/android/sdk"):
+    if not sdk:
+        continue
+    bt = Path(sdk) / "build-tools"
+    if not bt.is_dir():
+        continue
+    versions = sorted(p for p in bt.iterdir() if p.is_dir())
+    donor = next(
+        (p / "lib/apksigner.jar" for p in reversed(versions) if (p / "lib/apksigner.jar").exists()),
+        None,
+    )
+    if donor:
+        for p in versions:
+            jar = p / "lib/apksigner.jar"
+            if not jar.exists():
+                try:
+                    jar.parent.mkdir(parents=True, exist_ok=True)
+                    jar.symlink_to(donor)
+                    print(f"linked apksigner.jar into {p.name}")
+                except OSError as e:
+                    print(f"apksigner link failed for {p.name}: {e}")
