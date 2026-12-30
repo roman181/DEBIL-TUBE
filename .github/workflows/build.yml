@@ -6,64 +6,46 @@ on:
       - v*
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
-
     steps:
       - uses: actions/checkout@v4
-
       - uses: actions/setup-node@v6
         with:
           node-version: 22
-
       - uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: 17
-
       - uses: oven-sh/setup-bun@v2
-
       - name: install and prebuild
         run: |
           bun link
           bun install --frozen-lockfile
           bun bundle:es
           bun expo prebuild -p android --clean --no-install
-
       - name: build apk
-        run: ./gradlew assembleFullRelease
+        run: ./gradlew assembleFullRelease -PreactNativeArchitectures=arm64-v8a
         working-directory: android
-
-      # https://github.com/r0adkll/sign-android-release/issues/84#issuecomment-1889636075
-      - name: set build tool version
-        shell: bash
+      - name: sign apk
         run: |
-          BUILD_TOOL_VERSION=$(ls /usr/local/lib/android/sdk/build-tools/ | tail -n 1)
-          echo "BUILD_TOOL_VERSION=$BUILD_TOOL_VERSION" >> $GITHUB_ENV
-          echo build tool version: $BUILD_TOOL_VERSION
-          echo "VERSION_CODE=$(jq -r '.versionCode' package.json)" >> $GITHUB_ENV
-
-      - uses: r0adkll/sign-android-release@v1
-        name: sign apk
-        id: sign_apk
+          BT=$(ls /usr/local/lib/android/sdk/build-tools/ | tail -n 1)
+          APK=$(ls android/app/build/outputs/apk/full/release/*arm64-v8a*release-unsigned.apk | head -1)
+          /usr/local/lib/android/sdk/build-tools/$BT/zipalign -f -p 4 "$APK" /tmp/aligned.apk
+          /usr/local/lib/android/sdk/build-tools/$BT/apksigner sign --ks android/app/debug.keystore --ks-pass pass:android --ks-key-alias androiddebugkey --key-pass pass:android --out DEBIL-TUBE-0.7.14-arm64.apk /tmp/aligned.apk
+          /usr/local/lib/android/sdk/build-tools/$BT/apksigner verify --print-certs DEBIL-TUBE-0.7.14-arm64.apk | head -3
+          ls -lh DEBIL-TUBE-0.7.14-arm64.apk
+      - uses: actions/upload-artifact@v4
         with:
-          releaseDirectory: android/app/build/outputs/apk/full/release
-          signingKeyBase64: ${{ secrets.SIGNING_KEY }}
-          alias: ${{ secrets.ALIAS }}
-          keyStorePassword: ${{ secrets.KEY_STORE_PASSWORD }}
-          keyPassword: ${{ secrets.KEY_PASSWORD }}
+          name: DEBIL-TUBE-APK
+          path: DEBIL-TUBE-0.7.14-arm64.apk
+      - name: publish release
         env:
-          BUILD_TOOLS_VERSION: ${{ env.BUILD_TOOL_VERSION }}
-
-      - name: rename apk
+          GH_TOKEN: ${{ github.token }}
         run: |
-          sudo apt-get update && sudo apt-get install -y rename
-          rename 's/release-unsigned-signed/release/' *.apk
-        working-directory: android/app/build/outputs/apk/full/release
-
-      - uses: softprops/action-gh-release@v2
-        name: upload apk
-        with:
-          body_path: metadata/en-US/changelogs/${{ env.VERSION_CODE }}04.txt
-          files: android/app/build/outputs/apk/full/release/*-release.apk
+          gh release delete debil-tube-v0.7.14 --yes --cleanup-tag 2>/dev/null || true
+          gh release create debil-tube-v0.7.14 DEBIL-TUBE-0.7.14-arm64.apk --title "DEBIL-TUBE 0.7.14" --notes "DEBIL-TUBE Premium Chrome Android APK arm64. Fork of NouTube, AGPL-3.0, source on branch debil-tube." --target "$GITHUB_SHA"
