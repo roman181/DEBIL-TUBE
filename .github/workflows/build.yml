@@ -10,7 +10,7 @@ permissions:
   contents: write
 
 jobs:
-  build:
+  android:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -29,23 +29,64 @@ jobs:
           bun bundle:es
           bun expo prebuild -p android --clean --no-install
       - name: build apk
-        run: ./gradlew assembleFullRelease -PreactNativeArchitectures=arm64-v8a
+        run: ./gradlew assembleFullRelease -PreactNativeArchitectures=arm64-v8a,armeabi-v7a
         working-directory: android
-      - name: sign apk
+      - name: sign apks
         run: |
           BT=$(ls /usr/local/lib/android/sdk/build-tools/ | tail -n 1)
-          APK=$(ls android/app/build/outputs/apk/full/release/*arm64-v8a*release-unsigned.apk | head -1)
-          /usr/local/lib/android/sdk/build-tools/$BT/zipalign -f -p 4 "$APK" /tmp/aligned.apk
-          /usr/local/lib/android/sdk/build-tools/$BT/apksigner sign --ks android/app/debug.keystore --ks-pass pass:android --ks-key-alias androiddebugkey --key-pass pass:android --out DEBIL-TUBE-0.7.14-arm64.apk /tmp/aligned.apk
-          /usr/local/lib/android/sdk/build-tools/$BT/apksigner verify --print-certs DEBIL-TUBE-0.7.14-arm64.apk | head -3
-          ls -lh DEBIL-TUBE-0.7.14-arm64.apk
+          sign() {
+            /usr/local/lib/android/sdk/build-tools/$BT/zipalign -f -p 4 "$1" /tmp/aligned.apk
+            /usr/local/lib/android/sdk/build-tools/$BT/apksigner sign --ks android/app/debug.keystore --ks-pass pass:android --ks-key-alias androiddebugkey --key-pass pass:android --out "$2" /tmp/aligned.apk
+            /usr/local/lib/android/sdk/build-tools/$BT/apksigner verify "$2"
+          }
+          sign "$(ls android/app/build/outputs/apk/full/release/*arm64-v8a*release-unsigned.apk | head -1)" DEBIL-TUBE-0.7.14-arm64.apk
+          sign "$(ls android/app/build/outputs/apk/full/release/*armeabi-v7a*release-unsigned.apk | head -1)" DEBIL-TUBE-0.7.14-TV-armeabi-v7a.apk
+          ls -lh DEBIL-TUBE-*.apk
       - uses: actions/upload-artifact@v4
         with:
-          name: DEBIL-TUBE-APK
-          path: DEBIL-TUBE-0.7.14-arm64.apk
+          name: DEBIL-TUBE-Android
+          path: DEBIL-TUBE-*.apk
+  ios:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+      - uses: oven-sh/setup-bun@v2
+      - name: install and prebuild
+        run: |
+          bun link
+          bun install --frozen-lockfile
+          bun bundle:es
+          bun expo prebuild -p ios --clean --no-install
+          cd ios && pod install
+      - name: build unsigned ipa
+        run: |
+          WS=$(ls -d ios/*.xcworkspace | head -1)
+          SCHEME=$(xcodebuild -list -workspace "$WS" -json | python3 -c "import json,sys;print(json.load(sys.stdin)['workspace']['schemes'][0])")
+          echo "workspace=$WS scheme=$SCHEME"
+          xcodebuild build -workspace "$WS" -scheme "$SCHEME" -configuration Release -sdk iphoneos -derivedDataPath /tmp/dd CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO
+          APP=$(find /tmp/dd/Build/Products/Release-iphoneos -maxdepth 1 -name '*.app' | head -1)
+          echo "app=$APP"
+          mkdir -p /tmp/Payload && cp -R "$APP" /tmp/Payload/
+          cd /tmp && zip -qr "$GITHUB_WORKSPACE/DEBIL-TUBE-0.7.14-iPhone-unsigned.ipa" Payload
+          ls -lh "$GITHUB_WORKSPACE/DEBIL-TUBE-0.7.14-iPhone-unsigned.ipa"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: DEBIL-TUBE-iOS
+          path: DEBIL-TUBE-0.7.14-iPhone-unsigned.ipa
+  release:
+    needs: [android, ios]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          merge-multiple: true
       - name: publish release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release delete debil-tube-v0.7.14 --yes --cleanup-tag 2>/dev/null || true
-          gh release create debil-tube-v0.7.14 DEBIL-TUBE-0.7.14-arm64.apk --title "DEBIL-TUBE 0.7.14" --notes "DEBIL-TUBE Premium Chrome Android APK arm64. Fork of NouTube, AGPL-3.0, source on branch debil-tube." --target "$GITHUB_SHA"
+          ls -lh
+          gh release delete debil-tube-v0.7.14 --yes --cleanup-tag --repo "$GITHUB_REPOSITORY" 2>/dev/null || true
+          gh release create debil-tube-v0.7.14 DEBIL-TUBE-0.7.14-arm64.apk DEBIL-TUBE-0.7.14-TV-armeabi-v7a.apk DEBIL-TUBE-0.7.14-iPhone-unsigned.ipa --repo "$GITHUB_REPOSITORY" --title "DEBIL-TUBE 0.7.14" --notes "DEBIL-TUBE Premium Chrome: Android arm64 (Handy/TV), Android TV armeabi-v7a, iPhone unsigned IPA (Sideload mit AltStore/SideStore). Fork of NouTube, AGPL-3.0, source on branch debil-tube." --target "$GITHUB_SHA"
