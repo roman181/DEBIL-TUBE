@@ -199,7 +199,56 @@ const withPictureInPicture: ConfigPlugin = (config) => {
   })
 }
 
+// Android TV (Leanback): banner, TV launcher category, optional TV features
+// so the same APK installs on phones and Android Smart TVs.
+const withAndroidTV: ConfigPlugin = (config) => {
+  config = withDangerousMod(config, [
+    'android',
+    async (config) => {
+      const { copyFile, mkdir } = await import('node:fs/promises')
+      const destDir = path.join(
+        config.modRequest.platformProjectRoot,
+        'app/src/main/res/drawable-xhdpi',
+      )
+      await mkdir(destDir, { recursive: true })
+      await copyFile(
+        path.join(config.modRequest.projectRoot, 'assets/images/tv-banner.png'),
+        path.join(destDir, 'banner.png'),
+      )
+      return config
+    },
+  ])
+  return withAndroidManifest(config, (config) => {
+    const manifest = config.modResults.manifest
+    manifest['uses-feature'] = [
+      ...(manifest['uses-feature'] ?? []),
+      { $: { 'android:name': 'android.software.leanback', 'android:required': 'false' } },
+      { $: { 'android:name': 'android.hardware.touchscreen', 'android:required': 'false' } },
+    ]
+    const application = manifest.application?.[0]
+    if (application) {
+      application.$['android:banner'] = '@drawable/banner'
+      const activity = application.activity?.find(
+        (activity) => activity.$['android:name'] === '.MainActivity',
+      )
+      const intentFilter = activity?.['intent-filter']?.find((filter) =>
+        filter.category?.some(
+          (category) => category.$['android:name'] === 'android.intent.category.LAUNCHER',
+        ),
+      )
+      if (intentFilter) {
+        intentFilter.category = [
+          ...(intentFilter.category ?? []),
+          { $: { 'android:name': 'android.intent.category.LEANBACK_LAUNCHER' } },
+        ]
+      }
+    }
+    return config
+  })
+}
+
 const withAndroidSigningConfig: ConfigPlugin = (config) => {
+  config = withAndroidTV(config)
   config = withKeepRules(config)
   config = withPictureInPicture(config)
   config = withSecondaryDisplayMetricsFix(config)
@@ -277,6 +326,33 @@ android {
     }`,
       )
 
+    // CI fix: the newest build-tools dir may lack lib/apksigner.jar after
+    // Gradle's partial install, breaking the workflow's sign step. Link it
+    // from an older complete build-tools at the end of assembleFullRelease.
+    config.modResults.contents += `
+tasks.configureEach { t ->
+    if (t.name == 'assembleFullRelease') {
+        t.doLast {
+            def sdk = System.getenv('ANDROID_HOME') ?: '/usr/local/lib/android/sdk'
+            def bt = new File(sdk, 'build-tools')
+            if (bt.isDirectory()) {
+                def versions = bt.listFiles().findAll { it.isDirectory() }.sort { it.name }
+                def donor = versions.reverse().collect { new File(it, 'lib/apksigner.jar') }.find { it.exists() }
+                if (donor) {
+                    versions.each { v ->
+                        def jar = new File(v, 'lib/apksigner.jar')
+                        if (!jar.exists()) {
+                            jar.parentFile.mkdirs()
+                            java.nio.file.Files.createSymbolicLink(jar.toPath(), donor.toPath())
+                            println "linked apksigner.jar into \${v.name}"
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+`
     return config
   })
 }

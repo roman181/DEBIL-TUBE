@@ -118,7 +118,8 @@
     "playbackQuality": "Uppspelningskvalitet",
     "sharePageUrl": "Sidans URL",
     "shareVideoUrl": "Videons URL",
-    "shareIncludePosition": "Inkludera aktuell position"
+    "shareIncludePosition": "Inkludera aktuell position",
+    "savedToFolder": "Sparad till {{folder}}"
   },
   "update": {
     "check": "Sök efter uppdateringar",
@@ -188,7 +189,8 @@
     "emptyTitleWaiting": "Väntar på flödesuppdateringar",
     "emptyBodyWaiting": "Dina sparade kanaler är redo. Låt appen vara öppen en stund eller öppna den igen senare, så visas de senaste uppladdningarna här.",
     "removeTitle": "Ta bort {{title}}?",
-    "removeMessage": "Detta tar bort kanalen från biblioteket och rensar dess flödesvideor."
+    "removeMessage": "Detta tar bort kanalen från biblioteket och rensar dess flödesvideor.",
+    "fetchToastPartial": "Vissa kanaler kunde inte uppdateras"
   },
   "settings": {
     "label": "Inställningar",
@@ -256,7 +258,8 @@
       "queue": "Kö",
       "scripts": "Fästa skript",
       "moveUp": "Flytta upp",
-      "moveDown": "Flytta ned"
+      "moveDown": "Flytta ned",
+      "loop": "Loop"
     },
     "showHomeButtonInHeader": "Visa Hem-knappen i verktygsfältet",
     "showBackButtonInHeader": "Visa Tillbaka-knappen i verktygsfältet",
@@ -443,7 +446,7 @@
     "importTakeout": "Importera från YouTube Takeout",
     "exportLabel": "Exportera bokmärken till en CSV-fil",
     "importSettings": "Importera inställningar",
-    "importSettingsDescription": "Återställ inställningar från en inställningsfil för DEBIL-Tube",
+    "importSettingsDescription": "Återställ inställningar från en inställningsfil för DEBIL-TUBE",
     "importSettingsConfirm": "Detta ersätter dina nuvarande inställningar, blockeringslista, användarstilar och anpassade skript. Vill du fortsätta?",
     "importSettingsWithScriptsConfirm": "Denna fil innehåller {{count}} aktiverat/aktiverade anpassade skript som kan köra kod inuti YouTube. Fortsätt endast om du litar på filen. Dina nuvarande inställningar, blockeringslista, användarstilar och anpassade skript kommer att ersättas.",
     "importSettingsDone": "Importerade: {{sections}}",
@@ -456,11 +459,17 @@
     "cookieFaq": "Hur du infogar cookies",
     "injectCookieAction": "Infoga cookie",
     "groupYouTube": "YouTube",
-    "groupNouTube": "DEBIL-Tube",
+    "groupNouTube": "DEBIL-TUBE",
     "preferencesComments": "Kommentarer",
     "sidebar": "Sidopanel",
     "preferencesYouTubeHint": "Inställningar för YouTube",
-    "preferencesNouTubeHint": "Inställningar för DEBIL-Tube"
+    "preferencesNouTubeHint": "Inställningar för DEBIL-TUBE",
+    "openQueueOnLaunch": "Öppna kö vid uppstart",
+    "openQueueOnLaunchHint": "Återuppta automatiskt kön från där den slutade när appen startas.",
+    "showLoopButtonInHeader": "Visa Loop-knapp i verktygsfältet",
+    "showDownloadButtonInHeader": "Visa nedladdningsknapp i verktygsfältet",
+    "lockScreenButtons": "Låsskärmsknappar",
+    "lockScreenButtonsHint": "Låsskärmen har en knapp på varje sida av spela upp. Spola tillbaka och spola framåt tar dessa platser när de är aktiverade; inaktivera dem för att istället visa föregående och nästa."
   },
   "native": {
     "format_bestQuality": "Bästa kvalitet",
@@ -485,11 +494,11 @@
     "restore": "Återställ köp",
     "manageIos": "Hantera i App Store",
     "purchaseTitle": "Koppla prenumeration",
-    "purchaseConfirm": "Denna prenumeration kopplas till {{email}} och låser upp synkronisering överallt där du loggar in på detta DEBIL-Tube-konto.",
+    "purchaseConfirm": "Denna prenumeration kopplas till {{email}} och låser upp synkronisering överallt där du loggar in på detta DEBIL-TUBE-konto.",
     "priceLoading": "Hämtar pris från App Store...",
     "purchasePending": "Köp väntar på godkännande. Synkronisering låses upp så snart det har godkänts.",
     "productUnavailable": "App Store-produkten är inte tillgänglig ännu.",
-    "noPurchaseToRestore": "Inget tidigare köp av DEBIL-Tube Sync hittades att återställa.",
+    "noPurchaseToRestore": "Inget tidigare köp av DEBIL-TUBE Sync hittades att återställa.",
     "activeViaIos": "Aktiv via App Store",
     "signOutSwitch": "Logga ut och byt konto",
     "expiresAt": "Förnyas eller löper ut: {{value}}",
@@ -497,7 +506,7 @@
     "termsOfUse": "Användarvillkor (EULA)",
     "privacyPolicy": "Integritetspolicy",
     "accountChoiceTitle": "Data från ett annat konto",
-    "accountChoiceMessage": "Bokmärken, mappar, inställningar och stilar på denna enhet synkroniserades med ett annat DEBIL-Tube-konto. Synkroniseringen har pausats tills du väljer vad som ska göras med dem.",
+    "accountChoiceMessage": "Bokmärken, mappar, inställningar och stilar på denna enhet synkroniserades med ett annat DEBIL-TUBE-konto. Synkroniseringen har pausats tills du väljer vad som ska göras med dem.",
     "accountChoiceUseAccount": "Använd detta kontos data",
     "accountChoiceMerge": "Slå samman denna enhet med kontot",
     "accountChoiceLater": "Senare",

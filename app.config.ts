@@ -17,15 +17,15 @@ const intentFilters = [
 
 module.exports = ({ config }: { config: ExpoConfig }) => {
   return {
-    name: 'DEBIL-Tube',
-    slug: 'noutube',
+    name: 'DEBIL-TUBE',
+    slug: 'debil-tube',
     version,
     icon: './assets/images/icon.png',
-    scheme: 'noutube',
-    userInterfaceStyle: 'automatic',
+    scheme: 'debiltube',
+    userInterfaceStyle: 'dark',
     ios: {
       supportsTablet: true,
-      bundleIdentifier: 'jp.nonbili.noutube',
+      bundleIdentifier: 'de.debil.tube',
       appleTeamId: 'NXW8RMPV8L',
       // Pinned so new builds stay on the same TestFlight version; review may still be required.
       version: iosVersion,
@@ -46,10 +46,10 @@ module.exports = ({ config }: { config: ExpoConfig }) => {
       adaptiveIcon: {
         foregroundImage: './assets/images/adaptive-icon.png',
         monochromeImage: './assets/images/monochrome-icon.png',
-        backgroundColor: '#ffffff',
+        backgroundColor: '#08090b',
       },
       predictiveBackGestureEnabled: false,
-      package: 'jp.nonbili.noutube',
+      package: 'de.debil.tube',
       intentFilters,
     },
     web: {
@@ -69,10 +69,10 @@ module.exports = ({ config }: { config: ExpoConfig }) => {
           image: './assets/images/splash-icon.png',
           imageWidth: 200,
           resizeMode: 'contain',
-          backgroundColor: '#f9fafb',
+          backgroundColor: '#08090b',
           dark: {
             image: './assets/images/splash-icon.png',
-            backgroundColor: '#27272a',
+            backgroundColor: '#08090b',
           },
         },
       ],

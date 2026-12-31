@@ -378,6 +378,16 @@ export const SettingsPreferencesContent = () => {
           {nIf(
             !isWeb,
             <SettingsToggleRow
+              label={t('settings.openQueueOnLaunch')}
+              description={t('settings.openQueueOnLaunchHint')}
+              icon="play-circle"
+              value={settings.openQueueOnLaunch}
+              onPress={() => settings$.openQueueOnLaunch.set(!settings.openQueueOnLaunch)}
+            />,
+          )}
+          {nIf(
+            !isWeb,
+            <SettingsToggleRow
               label={t('settings.pullToRefresh')}
               icon="refresh"
               value={settings.pullToRefreshEnabled}
@@ -868,8 +878,17 @@ export const SettingsAppearanceContent = () => {
               icon="star-outline"
               value={settings.showStarButtonInHeader}
               onPress={() => settings$.showStarButtonInHeader.set(!settings.showStarButtonInHeader)}
-              isLast={isAndroid && !settings.feedsEnabled}
             />
+            {nIf(
+              !isIos || 'downloadVideo' in NouTubeViewModule,
+              <SettingsToggleRow
+                label={t('settings.showDownloadButtonInHeader')}
+                icon="download"
+                value={settings.showDownloadButtonInHeader}
+                onPress={() => settings$.showDownloadButtonInHeader.set(!settings.showDownloadButtonInHeader)}
+                isLast={isAndroid && !settings.feedsEnabled}
+              />,
+            )}
             {nIf(
               !isAndroid,
               <>
@@ -939,6 +958,12 @@ export const SettingsAppearanceContent = () => {
               !isAndroid,
               <>
                 <SettingsToggleRow
+                  label={t('settings.showLoopButtonInHeader')}
+                  icon="repeat"
+                  value={settings.showLoopButtonInHeader}
+                  onPress={() => settings$.showLoopButtonInHeader.set(!settings.showLoopButtonInHeader)}
+                />
+                <SettingsToggleRow
                   label="Show playback speed control"
                   icon="speed"
                   value={settings.showPlaybackSpeedControl}
@@ -958,9 +983,9 @@ export const SettingsAppearanceContent = () => {
       </View>
 
       {nIf(
-        isAndroid,
+        isAndroid || isIos,
         <View className="mt-8">
-          <SettingsSection label={t('settings.mediaNotificationButtons')}>
+          <SettingsSection label={t(isIos ? 'settings.lockScreenButtons' : 'settings.mediaNotificationButtons')}>
             <View className={surfaceCls}>
               <SettingsToggleRow
                 label={t('settings.showMediaNotificationPrevButton')}
@@ -989,27 +1014,35 @@ export const SettingsAppearanceContent = () => {
                 onPress={() =>
                   settings$.showMediaNotificationForwardButton.set(!settings.showMediaNotificationForwardButton)
                 }
+                isLast={isIos}
               />
-              <SettingsToggleRow
-                label={t('settings.showMediaNotificationSpeedButton')}
-                icon="speed"
-                value={settings.showMediaNotificationSpeedButton}
-                onPress={() =>
-                  settings$.showMediaNotificationSpeedButton.set(!settings.showMediaNotificationSpeedButton)
-                }
-              />
-              <SettingsToggleRow
-                label={t('settings.showMediaNotificationCloseButton')}
-                icon="close"
-                value={settings.showMediaNotificationCloseButton}
-                onPress={() =>
-                  settings$.showMediaNotificationCloseButton.set(!settings.showMediaNotificationCloseButton)
-                }
-                isLast
-              />
+              {nIf(
+                isAndroid,
+                <>
+                  <SettingsToggleRow
+                    label={t('settings.showMediaNotificationSpeedButton')}
+                    icon="speed"
+                    value={settings.showMediaNotificationSpeedButton}
+                    onPress={() =>
+                      settings$.showMediaNotificationSpeedButton.set(!settings.showMediaNotificationSpeedButton)
+                    }
+                  />
+                  <SettingsToggleRow
+                    label={t('settings.showMediaNotificationCloseButton')}
+                    icon="close"
+                    value={settings.showMediaNotificationCloseButton}
+                    onPress={() =>
+                      settings$.showMediaNotificationCloseButton.set(!settings.showMediaNotificationCloseButton)
+                    }
+                    isLast
+                  />
+                </>,
+              )}
             </View>
             <NouText className="mt-2 px-1 text-sm leading-5 text-zinc-600 dark:text-zinc-400">
-              {t('settings.mediaNotificationButtonsHint', { selected: mediaNotificationButtonCount })}
+              {isIos
+                ? t('settings.lockScreenButtonsHint')
+                : t('settings.mediaNotificationButtonsHint', { selected: mediaNotificationButtonCount })}
             </NouText>
           </SettingsSection>
         </View>,
@@ -1232,7 +1265,7 @@ export const SettingsTransferContent: React.FC<{
   }
 
   const onClickExportList = async () => {
-    const filename = `DEBIL-Tube_bookmarks_${Date.now()}.csv`
+    const filename = `DEBIL-TUBE_bookmarks_${Date.now()}.csv`
     await saveFile(filename, exportBookmarksCsv())
   }
 
@@ -1330,7 +1363,7 @@ export const SettingsTransferContent: React.FC<{
         <View className={surfaceCls}>
           <SettingsActionRow
             label={t('settings.importList')}
-            description="Plain text, copied links, or a DEBIL-Tube CSV export"
+            description="Plain text, copied links, or a DEBIL-TUBE CSV export"
             icon="playlist-add"
             onPress={() => {
               void onClickImportList()

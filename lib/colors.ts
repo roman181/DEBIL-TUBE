@@ -3,7 +3,7 @@ import type { TwColor } from './tw-colors'
 // Resolve with tw() from useTwColor so they follow the dynamic palette.
 export const colors = {
   text: 'slate-100',
-  bg: 'zinc-800',
+  bg: 'zinc-900',
   icon: 'slate-100',
   underlay: 'gray-600',
   iconLight: 'slate-700',
