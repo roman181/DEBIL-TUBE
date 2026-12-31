@@ -79,12 +79,6 @@
 | ⬜ Chrome | `#A1A1AA` | Silber-Schrift &amp; Ränder |
 | 🟥 Platin Rot | `#DC2626` | Play- &amp; Fortschritts-Akzente |
 
-<p align="center">
-  <img src="assets/images/icon.png" alt="DEBIL-TUBE PLATIN ABO Icon" width="180">
-</p>
-
-Eigenes **PLATIN ABO** Icon auf App, Splash, Startseite, Benachrichtigung und Profil.
-
 ---
 
 ## 🚀 Installation in 1 Minute
