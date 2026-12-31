@@ -1,76 +1,128 @@
+<p align="center">
+  <img src="docs/images/banner.png" alt="DEBIL-TUBE – PLATIN ABO" width="100%">
+</p>
 
+<h1 align="center">DEBIL-TUBE – PLATIN ABO</h1>
 
-Android, iOS, and Desktop app for YouTube and YouTube Music.
+<p align="center">
+  <b>YouTube &amp; YouTube Music in einer App.</b><br>
+  Premium Chrome Design, keine Werbung, kein Login nötig.
+</p>
 
-Install from F-Droid, or download APK from GitHub.
+<p align="center">
+  <a href="https://github.com/roman181/DEBIL-TUBE/releases/tag/debil-tube-v0.7.14"><img alt="Release" src="https://img.shields.io/badge/Release-0.7.14-DC2626?style=for-the-badge"></a>
+  <a href="https://github.com/roman181/DEBIL-TUBE/tree/debil-tube"><img alt="Branch" src="https://img.shields.io/badge/Branch-debil--tube-17181C?style=for-the-badge"></a>
+  <img alt="Android" src="https://img.shields.io/badge/Android-APK-3DDC84?style=for-the-badge&logo=android&logoColor=white">
+  <img alt="Android TV" src="https://img.shields.io/badge/Android%20TV-Leanback-3DDC84?style=for-the-badge&logo=androidtv&logoColor=white">
+  <img alt="iPhone" src="https://img.shields.io/badge/iPhone-IPA%20Sideload-000000?style=for-the-badge&logo=apple&logoColor=white">
+  <a href="LICENSE"><img alt="License" src="https://img.shields.io/badge/License-AGPL--3.0-52525B?style=for-the-badge"></a>
+</p>
 
-[<img src="https://img.shields.io/badge/F--Droid-1976D2?style=for-the-badge&logo=f-droid"
-    alt="Get it on F-Droid"
-    height="50">](https://f-droid.org/packages/jp.nonbili.noutube)
-[<img src="https://img.shields.io/badge/GitHub%20Releases-100000?style=for-the-badge&logo=github"
-      alt="Get it on GitHub"
-      hspace="16"
-      height="50">](https://github.com/nonbili/DEBIL-TUBE/releases/latest)
-[<img src="https://img.shields.io/badge/TestFlight-0D96F6?style=for-the-badge&logo=appstore&logoColor=white"
-    alt="Join the iOS beta on TestFlight"
-    height="50">](https://testflight.apple.com/join/kkUdF2hV)
+---
 
-Find Linux, macOS, Windows versions in [DEBIL-TUBE-Desktop](https://github.com/nonbili/DEBIL-TUBE-Desktop).
+## ⬇️ Download
 
-Or use the browser extension on Firefox and Chrome.
+<p align="center">
+  <img src="docs/images/download.png" alt="DEBIL-TUBE Download – Android, Android TV, iPhone" width="100%">
+</p>
 
-[<img src="https://img.shields.io/badge/Firefox%20Add--ons-FF7139?style=for-the-badge&logo=firefoxbrowser&logoColor=white"
-    alt="Get it on Firefox Add-ons"
-    height="50">](https://addons.mozilla.org/addon/noutube/)
-[<img src="https://img.shields.io/badge/Chrome%20Web%20Store-4285F4?style=for-the-badge&logo=googlechrome&logoColor=white"
-      alt="Get it on Chrome Web Store"
-      hspace="16"
-      height="50">](https://chromewebstore.google.com/detail/noutube/cpmippodfdmialcoaegbbmhpdamodoif)
+| Plattform | Datei | Installation |
+|---|---|---|
+| 📱 **Android Handy** | [`DEBIL-TUBE-0.7.14-arm64.apk`](https://github.com/roman181/DEBIL-TUBE/releases/download/debil-tube-v0.7.14/DEBIL-TUBE-0.7.14-arm64.apk) | APK öffnen und installieren |
+| 📺 **Android TV** | APK `armeabi-v7a` im [Release](https://github.com/roman181/DEBIL-TUBE/releases/tag/debil-tube-v0.7.14) | Per USB/Dateimanager installieren, erscheint im TV-Launcher |
+| 🍎 **iPhone** | `DEBIL-TUBE-0.7.14-unsigned.ipa` im [Release](https://github.com/roman181/DEBIL-TUBE/releases/tag/debil-tube-v0.7.14) | Sideload mit eigener Apple-ID – [Anleitung](docs/ios.md) |
 
-## Features
+> **Paketname:** `de.debil.tube` · **Version:** `0.7.14` · **Design:** Premium Chrome
 
-- No ads, with SponsorBlock support
-- Background playback, Picture-in-Picture, and sleep timer
-- Manage video/music library without login
-- Manage watch history without login
-- Download videos
-- RSS feed reader for YouTube channels
-- Distraction controls (hide Shorts, comments, and more)
-- Channel and keyword blocklist
-- Live chat
-- Play original audio
-- On-device comment translation
-- Customize with CSS and user scripts
+---
 
-## How it works
+## ✨ Platin Funktionen
 
-- Wrap https://m.youtube.com and https://music.youtube.com in Android webview
-- Inject code to block ads
-- Hook playback controls and support playing in background
+<p align="center">
+  <img src="docs/images/features.png" alt="DEBIL-TUBE Platin Funktionen" width="100%">
+</p>
 
-## Screenshots
+- 🚫 **Keine Werbung** – mit SponsorBlock-Unterstützung
+- 🎵 **YouTube + YouTube Music** in einer App
+- 🔇 **Hintergrundwiedergabe**, Picture-in-Picture und Sleep-Timer
+- 📚 **Bibliothek und Verlauf ohne Login** – alles lokal auf dem Gerät
+- ⬇️ **Downloads** für Offline-Wiedergabe
+- 📡 **RSS-Kanäle** – Abos verfolgen ohne Konto
+- 🙈 **Ablenkungen ausblenden** – Shorts, Kommentare und mehr abschaltbar
+- 🚷 **Kanal- und Keyword-Blockliste**
+- 💬 **Live-Chat** und Original-Audiospur
+- 🌍 **Kommentarübersetzung** direkt auf dem Gerät
+- 🎨 **Eigenes CSS und Userscripts**
 
-<img src="metadata/en-US/images/phoneScreenshots/1.jpg" width="240" alt="Ad-free playback"> <img src="metadata/en-US/images/phoneScreenshots/2.jpg" width="240" alt="Background playback"> <img src="metadata/en-US/images/phoneScreenshots/3.jpg" width="240" alt="Channel feeds">
+---
 
-<img src="metadata/en-US/images/phoneScreenshots/4.jpg" width="240" alt="Distraction controls"> <img src="metadata/en-US/images/phoneScreenshots/5.jpg" width="240" alt="Content filters"> <img src="metadata/en-US/images/phoneScreenshots/6.jpg" width="240" alt="Playback controls">
+## 🎨 Premium Chrome Design
 
-## Contributing
+<p align="center">
+  <img src="assets/images/icon.png" alt="DEBIL-TUBE PLATIN ABO Icon" width="260">
+</p>
 
-You can find [contributing instructions here](/CONTRIBUTING.md).
+- Dunkles Anthrazit `#08090B` / `#17181C`
+- Silber-Chrome Schrift und feine Chrome-Ränder
+- Rote Play- und Fortschritts-Akzente `#DC2626`
+- Eigenes **PLATIN ABO** Icon auf App, Splash, Startseite, Benachrichtigung und Profil
 
-## Translation
+---
 
-Translation is supported by [Weblate](https://hosted.weblate.org/projects/noutube).
+## 📱 Installation
 
-## Note
+### Android
 
-We're not affiliated with any .org websites.
+1. APK aus dem [Release](https://github.com/roman181/DEBIL-TUBE/releases/tag/debil-tube-v0.7.14) herunterladen.
+2. Datei öffnen, Installation aus unbekannter Quelle erlauben.
+3. DEBIL-TUBE starten – kein Login nötig.
 
-## License
+### Android TV
 
-See [LICENSE](/LICENSE).
+1. TV-APK (`armeabi-v7a`) herunterladen und auf den TV kopieren (USB/Dateimanager).
+2. Installieren – DEBIL-TUBE erscheint mit Banner im TV-Launcher (Leanback).
 
+### iPhone
 
-## DEBIL-TUBE Fork
+Die IPA ist **unsigned** und wird mit deiner eigenen Apple-ID signiert
+(SideStore/AltStore/Sideloadly, kostenlos, 7-Tage-Refresh).
+Schritt-für-Schritt-Anleitung: **[docs/ios.md](docs/ios.md)**
 
-DEBIL-TUBE is a fork of [NouTube](https://github.com/nonbili/NouTube) with Premium Chrome design. Licensed under AGPL-3.0; source code must remain available under the same license.
+---
+
+## 🛠️ Aus dem Quellcode bauen
+
+```bash
+git clone https://github.com/roman181/DEBIL-TUBE.git -b debil-tube
+cd DEBIL-TUBE
+bun install
+bun bundle:es
+
+# Android APK
+bun expo prebuild -p android --clean --no-install
+cd android && ./gradlew assembleFullRelease
+
+# iPhone IPA (unsigned)
+bun expo prebuild -p ios --clean --no-install
+cd ios && pod install
+```
+
+Automatische Builds laufen über GitHub Actions:
+[Build DEBIL-TUBE APK](.github/workflows/debil-tube-apk.yml) ·
+[Build DEBIL-TUBE IPA](.github/workflows/debil-tube-ipa.yml)
+
+---
+
+## ℹ️ Über DEBIL-TUBE
+
+DEBIL-TUBE ist ein Fork von [NouTube](https://github.com/nonbili/NouTube)
+mit eigenem Namen, PLATIN-ABO-Icon und Premium-Chrome-Design.
+Technisch umhüllt die App `m.youtube.com` und `music.youtube.com` in einer
+WebView, blockiert Werbung und steuert Hintergrundwiedergabe nativ.
+
+- Nicht mit YouTube oder Google verbunden.
+- Quellcode bleibt unter derselben Lizenz öffentlich verfügbar.
+
+## 📄 Lizenz
+
+[AGPL-3.0](LICENSE) – wie das Originalprojekt NouTube.
