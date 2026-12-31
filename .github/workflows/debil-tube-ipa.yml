@@ -20,7 +20,7 @@ jobs:
       - uses: oven-sh/setup-bun@v2
       - name: Install DEBIL-TUBE icons
         run: |
-          pip3 install --quiet pillow
+          pip3 install --quiet --break-system-packages pillow
           python3 - <<'PY'
           import base64
           from pathlib import Path
