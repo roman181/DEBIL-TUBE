@@ -124,3 +124,5 @@ xcodebuild -workspace DEBIL-TUBE.xcworkspace \
 ## Support
 
 Issues bitte auf GitHub mit Label `[ios]`.
+
+<!-- IPA rebuild trigger 2026-12-31 -->
