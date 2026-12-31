@@ -10,7 +10,9 @@ import { Segmented } from '../picker/Segmented'
 import { NouMenu } from '../menu/NouMenu'
 import { getDocumentAsync } from 'expo-document-picker'
 import { importCsv, importList, importZip } from '@/lib/import'
-import { onClearData$, ui$ } from '@/states/ui'
+import { onClearData$, ui$, updateUrl } from '@/states/ui'
+import { history$ } from '@/states/history'
+import { exportHistoryJson, historyBackupFilename, importHistoryJson } from '@/lib/history-backup'
 import NouTubeViewModule from '@/modules/nou-tube-view'
 import { showToast } from '@/lib/toast'
 import { showConfirm } from '@/lib/confirm'
@@ -360,6 +362,111 @@ const ProxyTextInput = ({ field, ...props }: TextInputProps & { field: ProxyFiel
 
 // NouTube's own behavior. Anything that changes the YouTube page itself belongs on the YouTube
 // side of the settings index instead (see SettingsYouTubeContent).
+
+type LoginMode = 'youtube' | 'anonymous' | 'json' | 'none'
+
+const loginModeOptions: { mode: LoginMode; label: string; description: string; icon: MaterialIconsIconName }[] = [
+  {
+    mode: 'youtube',
+    label: 'Mit YouTube einloggen',
+    description: 'Mit deinem YouTube-Konto anmelden. Verlauf läuft über dein Konto.',
+    icon: 'login',
+  },
+  {
+    mode: 'anonymous',
+    label: 'Ohne Login – anonym, ohne Verlauf',
+    description: 'Kein Konto, kein Verlauf wird gespeichert.',
+    icon: 'visibility-off',
+  },
+  {
+    mode: 'json',
+    label: 'Ohne Login – Verlauf als JSON-Datei',
+    description: 'Verlauf lokal speichern und als JSON-Backup exportieren/importieren.',
+    icon: 'description',
+  },
+  {
+    mode: 'none',
+    label: 'Ohne Login – gar keine Speicherung',
+    description: 'Kein Verlauf, keine Wiederherstellung, Web-Daten werden gelöscht.',
+    icon: 'block',
+  },
+]
+
+const SettingsLoginModeSection = () => {
+  const mode = useValue(settings$.loginMode)
+  const [busy, setBusy] = useState(false)
+
+  const selectMode = (next: LoginMode) => {
+    settings$.loginMode.set(next)
+    if (next === 'youtube' || next === 'json') {
+      settings$.keepHistory.set(true)
+    } else {
+      settings$.keepHistory.set(false)
+      history$.clearHistory()
+    }
+    if (next === 'none') {
+      settings$.restoreOnStart.set(false)
+      onClearData$.fire()
+    }
+    if (next === 'youtube') {
+      updateUrl('https://accounts.google.com/ServiceLogin?service=youtube&continue=https://m.youtube.com/')
+      showToast('YouTube-Login geöffnet')
+    }
+  }
+
+  const onExportHistory = async () => {
+    await saveFile(historyBackupFilename(), exportHistoryJson())
+  }
+
+  const onImportHistory = async () => {
+    const res = await getDocumentAsync({ copyToCacheDirectory: true, type: ['application/json', 'text/*'] })
+    const asset = res.assets?.[0]
+    if (!asset) return
+    setBusy(true)
+    try {
+      const text = await (await fetch(asset.uri)).text()
+      const count = importHistoryJson(text)
+      settings$.loginMode.set('json')
+      settings$.keepHistory.set(true)
+      showToast(`Verlauf importiert: ${count} Einträge`)
+    } catch (e) {
+      showToast('Import fehlgeschlagen: ' + (e as Error).message)
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  return (
+    <SettingsSection label="Login & Verlauf">
+      <View className={surfaceCls}>
+        {loginModeOptions.map((option) => (
+          <SettingsActionRow
+            key={option.mode}
+            label={`${mode === option.mode ? '✓ ' : ''}${option.label}`}
+            description={option.description}
+            icon={option.icon}
+            onPress={() => selectMode(option.mode)}
+          />
+        ))}
+        <SettingsActionRow
+          label="Verlauf als JSON exportieren"
+          description="Backup-Datei mit deinem Verlauf speichern"
+          icon="upload-file"
+          onPress={() => void onExportHistory()}
+        />
+        <SettingsActionRow
+          label="Verlauf aus JSON importieren"
+          description="Backup-Datei laden und Verlauf wiederherstellen"
+          icon="download"
+          onPress={() => void onImportHistory()}
+          loading={busy}
+          isLast
+        />
+      </View>
+    </SettingsSection>
+  )
+}
+
 export const SettingsPreferencesContent = () => {
   const tw = useTwColor()
   const settings = useValue(settings$)
@@ -367,6 +474,8 @@ export const SettingsPreferencesContent = () => {
 
   return (
     <View className="pb-4">
+      <SettingsLoginModeSection />
+      <View className="mt-8">
       <SettingsSection label={t('settings.preferencesGeneral')}>
         <View className={surfaceCls}>
           <SettingsToggleRow
@@ -424,6 +533,7 @@ export const SettingsPreferencesContent = () => {
           )}
         </View>
       </SettingsSection>
+      </View>
 
       <View className="mt-8">
         <SettingsSection label={t('settings.proxy.label')}>

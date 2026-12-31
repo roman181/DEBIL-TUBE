@@ -31,6 +31,7 @@ export interface SettingsSnapshot {
   hideShortsInNavbar: boolean
   hideMixPlaylist: boolean
   keepHistory: boolean
+  loginMode: 'youtube' | 'anonymous' | 'json' | 'none'
   replaceWatchNavigation: boolean
   forceLandscape: boolean
   miniPlayer: boolean
@@ -142,6 +143,9 @@ export const normalizeSettings = <T extends Partial<SettingsSnapshot> | undefine
   }
   if (typeof data.showReloadButtonInHeader !== 'boolean') {
     data.showReloadButtonInHeader = false
+  }
+  if (!['youtube', 'anonymous', 'json', 'none'].includes(data.loginMode || '')) {
+    data.loginMode = 'json'
   }
   if (typeof data.playbackQuality !== 'string') {
     data.playbackQuality = 'auto'
@@ -278,6 +282,9 @@ export const getSettingsSnapshot = (value: Partial<Store> | undefined = settings
   hideShortsInNavbar: Boolean(value?.hideShortsInNavbar),
   hideMixPlaylist: Boolean(value?.hideMixPlaylist),
   keepHistory: typeof value?.keepHistory === 'boolean' ? value.keepHistory : true,
+  loginMode: ['youtube', 'anonymous', 'json', 'none'].includes(value?.loginMode || '')
+    ? (value?.loginMode as SettingsSnapshot['loginMode'])
+    : 'json',
   replaceWatchNavigation: Boolean(value?.replaceWatchNavigation),
   forceLandscape: value?.forceLandscape === true,
   miniPlayer: typeof value?.miniPlayer === 'boolean' ? value.miniPlayer : false,
@@ -363,6 +370,7 @@ export const settings$ = observable<Store>({
   hideShortsInNavbar: false,
   hideMixPlaylist: false,
   keepHistory: true,
+  loginMode: 'json',
   replaceWatchNavigation: false,
   forceLandscape: false,
   miniPlayer: false,

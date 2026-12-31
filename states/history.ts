@@ -28,6 +28,7 @@ interface Store {
   removeHistory: (history: History) => void
   addHistory: (history: Partial<History>) => void
   restoreHistory: (entries: History[]) => void
+  clearHistory: () => void
 }
 
 // The same video watched on YouTube and on YouTube Music is two entries: the
@@ -51,7 +52,8 @@ export const history$ = observable<Store>({
   addHistory: (partial) => {
     // Read at the write boundary: a progress event queued before the user
     // disabled history must not add or update an entry afterwards.
-    if (!settings$.keepHistory.peek()) return
+    const mode = settings$.loginMode.peek()
+    if (!settings$.keepHistory.peek() || mode === 'anonymous' || mode === 'none') return
     // A spread would let an explicit undefined wipe a field the entry already
     // had, which is never what a partial update means here.
     const history = Object.fromEntries(
@@ -93,6 +95,9 @@ export const history$ = observable<Store>({
     } as History
     const rest = index > 0 ? bookmarks.filter((_, i) => i != index) : bookmarks
     history$.bookmarks.set([next, ...rest].slice(0, LIMIT))
+  },
+  clearHistory: () => {
+    history$.bookmarks.set([])
   },
   restoreHistory: (entries) => {
     const current = history$.bookmarks.get()
