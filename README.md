@@ -59,13 +59,21 @@
 ## 🎨 Premium Chrome Design
 
 <p align="center">
-  <img src="assets/images/icon.png" alt="DEBIL-TUBE PLATIN ABO Icon" width="260">
+  <img src="docs/images/design.png" alt="DEBIL-TUBE PLATIN ABO – Premium Chrome Design" width="100%">
 </p>
 
-- Dunkles Anthrazit `#08090B` / `#17181C`
-- Silber-Chrome Schrift und feine Chrome-Ränder
-- Rote Play- und Fortschritts-Akzente `#DC2626`
-- Eigenes **PLATIN ABO** Icon auf App, Splash, Startseite, Benachrichtigung und Profil
+| Farbe | Code | Verwendung |
+|---|---|---|
+| ⬛ Anthrazit | `#08090B` | Hintergrund |
+| ◼️ Karte | `#17181C` | Karten & Flächen |
+| ⬜ Chrome | `#A1A1AA` | Silber-Schrift & Ränder |
+| 🟥 Platin Rot | `#DC2626` | Play- & Fortschritts-Akzente |
+
+<p align="center">
+  <img src="assets/images/icon.png" alt="DEBIL-TUBE PLATIN ABO Icon" width="200">
+</p>
+
+Eigenes **PLATIN ABO** Icon auf App, Splash, Startseite, Benachrichtigung und Profil.
 
 ---
 
