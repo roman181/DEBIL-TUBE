@@ -1,3 +1,5 @@
+<table width="100%"><tr><td bgcolor="#000000" align="center">
+
 <p align="center">
   <img src="docs/images/banner.jpg" width="100%" alt="DEBIL-TUBE – DEBIL ABO">
 </p>
@@ -37,6 +39,8 @@
 </p>
 
 <p align="center"><b>Android · Android TV · iPhone</b> – ein Design auf allen Geräten.</p>
+
+</td></tr></table>
 
 ---
 
@@ -122,8 +126,12 @@ Nein. Inoffizieller Client, keine Verbindung zu YouTube oder Google. Nutzung auf
 
 Fork von [NouTube](https://github.com/nonbili/NouTube) · Lizenz **[AGPL-3.0](LICENSE)** · Quellcode offen.
 
+<table width="100%"><tr><td bgcolor="#000000" align="center">
+
 <p align="center">
   <img src="docs/images/icon.jpg" width="180" alt="DEBIL-TUBE Icon"><br>
   <b>DEBIL-TUBE · DEBIL ABO</b><br>
   Premium. Werbefrei. Unbegrenzt.
 </p>
+
+</td></tr></table>
