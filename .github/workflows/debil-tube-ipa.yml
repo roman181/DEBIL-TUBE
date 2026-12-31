@@ -63,8 +63,9 @@ jobs:
         working-directory: ios
         run: |
           WS=$(ls -d *.xcworkspace | head -1)
+          APP=$(basename "$WS" .xcworkspace)
           SCHEME=$(xcodebuild -workspace "$WS" -list -json \
-            | python3 -c "import sys,json; print(json.load(sys.stdin)['workspace']['schemes'][0])")
+            | APP="$APP" python3 -c "import sys,json,os; s=json.load(sys.stdin)['workspace']['schemes']; print(os.environ['APP'] if os.environ['APP'] in s else s[0])")
           echo "workspace=$WS" >> $GITHUB_OUTPUT
           echo "scheme=$SCHEME" >> $GITHUB_OUTPUT
           echo "Building $SCHEME from $WS"
@@ -86,9 +87,12 @@ jobs:
             | tee "$RUNNER_TEMP/xcodebuild.log" | tail -50
       - name: Package unsigned IPA
         run: |
-          cd "$RUNNER_TEMP/DEBIL-TUBE.xcarchive"
+          ARCHIVE="$RUNNER_TEMP/DEBIL-TUBE.xcarchive"
+          find "$ARCHIVE" -maxdepth 4 -print | head -100
+          APP_PATH=$(find "$ARCHIVE/Products" -maxdepth 3 -name '*.app' -type d | head -1)
+          test -n "$APP_PATH"
           rm -rf Payload && mkdir -p Payload
-          cp -R Products/Applications/*.app Payload/
+          cp -R "$APP_PATH" Payload/
           zip -r -y "$GITHUB_WORKSPACE/DEBIL-TUBE-0.7.14-unsigned.ipa" Payload
           ls -lh "$GITHUB_WORKSPACE/DEBIL-TUBE-0.7.14-unsigned.ipa"
       - name: Verify IPA contents
